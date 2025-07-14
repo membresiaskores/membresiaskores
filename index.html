@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Módulo de Gestión de Miembros KORES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kores-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .kores-pyramid-level {
+            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            color: white;
+        }
+        .flowchart-item {
+            border: 2px solid #D1D5DB;
+            background-color: #F9FAFB;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+            position: relative;
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            color: #9CA3AF;
+            margin: 0.5rem 0;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 1024px) {
+            .flowchart-arrow {
+                transform: rotate(0deg);
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-red-700 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">KORES: Plataforma de Miembros</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#vision" class="hover:text-red-200">Visión</a>
+                <a href="#features" class="hover:text-red-200">Funcionalidades</a>
+                <a href="#data" class="hover:text-red-200">Datos</a>
+                <a href="#metrics-trends" class="hover:text-red-200">Métricas y Tendencias</a>
+                <a href="#impact" class="hover:text-red-200">Impacto</a>
+                <a href="#links" class="hover:text-red-200">Enlaces</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="vision" class="text-center my-12 scroll-mt-20">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Transformando la Interacción con el Cliente</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-8">
+                El nuevo módulo de gestión de miembros está diseñado para optimizar la comunicación, personalizar beneficios y escalar la base de clientes de KORES de VENEZUELA de manera eficiente.
+            </p>
+            <div class="kores-card max-w-sm mx-auto">
+                <p class="text-gray-500 text-lg">Meta Inicial de Clientes Activos</p>
+                <p class="text-7xl font-extrabold text-red-600">4,000+</p>
+                <p class="text-gray-500 mt-2">Un sistema preparado para crecer.</p>
+            </div>
+        </section>
+
+        <div class="my-16 border-t border-gray-200"></div>
+
+        <section id="pyramid" class="my-12 scroll-mt-20">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">La Pirámide de Gestión de Miembros</h2>
+            <div class="max-w-md mx-auto space-y-1">
+                <div class="kores-pyramid-level bg-red-700" style="width: 100%;">Reducción de Carga Administrativa</div>
+                <div class="kores-pyramid-level bg-red-600" style="width: 90%; margin: auto;">Optimización de Interacción</div>
+                <div class="kores-pyramid-level bg-red-500" style="width: 80%; margin: auto;">Personalización de Beneficios</div>
+                <div class="kores-pyramid-level bg-red-400" style="width: 70%; margin: auto;">Segmentación de Miembros</div>
+                <div class="kores-pyramid-level bg-red-300 text-gray-900" style="width: 60%; margin: auto;">Registro de Miembros</div>
+            </div>
+            <p class="text-center mt-6 text-gray-600 max-w-2xl mx-auto">
+                Esta estructura jerárquica muestra cómo cada nivel de funcionalidad se construye sobre el anterior, culminando en una gestión automatizada y eficiente que reduce la carga administrativa.
+            </p>
+        </section>
+
+        <div class="my-16 border-t border-gray-200"></div>
+        
+        <section id="features" class="my-12 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">Flujo de Funcionalidades Clave</h2>
+            <p class="text-center text-gray-600 mb-12">Desde el registro del cliente hasta la auditoría administrativa, el sistema cubre todo el ciclo de vida de la membresía.</p>
+            <div class="flex flex-col lg:flex-row items-center justify-center space-y-4 lg:space-y-0 lg:space-x-4">
+                <div class="flowchart-item">
+                    <p class="font-bold text-red-600">1. Cliente</p>
+                    <p>Accede a la web/app y se registra de forma autónoma.</p>
+                </div>
+                <div class="flowchart-arrow">➔</div>
+                <div class="flowchart-item">
+                    <p class="font-bold text-red-600">2. Sistema</p>
+                    <p>Asigna "Miembro Básico" y valida el registro.</p>
+                </div>
+                <div class="flowchart-arrow">➔</div>
+                <div class="flowchart-item">
+                     <p class="font-bold text-red-600">3. KORES Admin</p>
+                    <p>Define niveles, gestiona ofertas y supervisa.</p>
+                </div>
+                <div class="flowchart-arrow">➔</div>
+                <div class="flowchart-item">
+                     <p class="font-bold text-red-600">4. Auditoría</p>
+                    <p>El sistema registra todas las acciones para trazabilidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="my-16 border-t border-gray-200"></div>
+
+        <section id="data" class="my-12 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">El Poder de la Segmentación en Datos</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="kores-card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Miembros por Nivel</h3>
+                    <p class="text-center text-gray-600 mb-4">Visualizar la distribución de clientes permite crear estrategias de marketing enfocadas en mover miembros a niveles superiores.</p>
+                    <div class="chart-container">
+                        <canvas id="membersByLevelChart"></canvas>
+                    </div>
+                </div>
+                <div class="kores-card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Actividad y Participación por Segmento</h3>
+                    <p class="text-center text-gray-600 mb-4">Comprender qué nivel de membresía interactúa más con las ofertas y beneficios es clave para medir el ROI y la fidelización.</p>
+                    <div class="chart-container">
+                        <canvas id="activityBySegmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="my-16 border-t border-gray-200"></div>
+
+        <section id="metrics-trends" class="my-12 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Métricas Clave y Tendencias</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="kores-card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Tasa de Conversión de Registro</h3>
+                    <p class="text-center text-gray-600 mb-4">La eficiencia en la conversión de visitantes a miembros es un indicador crucial del atractivo de la plataforma.</p>
+                    <div class="text-center">
+                        <p class="text-7xl font-extrabold text-red-600">78%</p>
+                        <p class="text-gray-500 mt-2">de visitantes se convierten en miembros.</p>
+                    </div>
+                </div>
+                <div class="kores-card">
+                    <h3 class="text-2xl font-bold text-center mb-4">Nuevos Registros Mensuales</h3>
+                    <p class="text-center text-gray-600 mb-4">Monitorear el crecimiento de la base de miembros a lo largo del tiempo permite identificar patrones y el impacto de campañas de adquisición.</p>
+                    <div class="chart-container">
+                        <canvas id="monthlyRegistrationsChart"></canvas>
+                    </div>
+                </div>
+                <div class="kores-card lg:col-span-2">
+                    <h3 class="text-2xl font-bold text-center mb-4">Tasa de Retención por Nivel</h3>
+                    <p class="text-center text-gray-600 mb-4">La retención de miembros es vital. Este gráfico muestra cómo los niveles superiores tienden a tener una mayor lealtad, validando los beneficios ofrecidos.</p>
+                    <div class="chart-container" style="max-width: 700px; height: 400px;">
+                        <canvas id="retentionByLevelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="my-16 border-t border-gray-200"></div>
+
+        <section id="impact" class="my-12 scroll-mt-20 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12">Impacto y Valor para el Negocio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="kores-card">
+                    <p class="text-5xl mb-4">⚙️</p>
+                    <h3 class="text-xl font-bold mb-2">Eficiencia Operativa</h3>
+                    <p class="text-gray-600">La automatización del registro y la gestión de niveles reduce significativamente la carga administrativa manual.</p>
+                </div>
+                <div class="kores-card">
+                    <p class="text-5xl mb-4">🎯</p>
+                    <h3 class="text-xl font-bold mb-2">Marketing de Precisión</h3>
+                    <p class="text-gray-600">La segmentación permite crear y dirigir ofertas exclusivas a los grupos de clientes más relevantes, aumentando la conversión.</p>
+                </div>
+                <div class="kores-card">
+                    <p class="text-5xl mb-4">📈</p>
+                    <h3 class="text-xl font-bold mb-2">Decisiones Basadas en Datos</h3>
+                    <p class="text-gray-600">Los reportes sobre actividad y participación por nivel ofrecen insights valiosos para la estrategia comercial y de fidelización.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="my-16 border-t border-gray-200"></div>
+
+        <!-- New section for links -->
+        <section id="links" class="my-12 scroll-mt-20 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Enlaces Útiles</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-4xl mx-auto">
+                <script>
+                    const pageTitles = {
+                        "0.html": "Inicio",
+                        "1.html": "Registro",
+                        "2.html": "Mi Perfil",
+                        "3.html": "Ofertas Especiales",
+                        "4.html": "Mis Beneficios Exclusivos",
+                        "5.html": "Dashboard Administrativo",
+                        "6.html": "Supervisión de Registros",
+                        "7.html": "Gestión de Niveles",
+                        "8.html": "Gestión de Ofertas",
+                        "9.html": "Gestión Masiva de Miembros",
+                        "10.html": "Registro de Auditoría",
+                        "11.html": "Gestión de Roles y Permisos",
+                        "12.html": "FAQ y Chatbot",
+                        "13.html": "Juegos Interactivos con Premios",
+                        "14.html": "Cuestionario KORES"
+                    };
+
+                    for (let i = 0; i <= 14; i++) {
+                        const fileName = `${i}.html`;
+                        const title = pageTitles[fileName] || `Página ${i}`; // Fallback for pages without specific titles
+                        document.write(`
+                            <a href="${fileName}" class="kores-card flex flex-col items-center justify-center p-4 hover:bg-red-50 transition-colors duration-200">
+                                <span class="text-4xl mb-2">📄</span>
+                                <span class="text-lg font-semibold text-red-600">${title}</span>
+                            </a>
+                        `);
+                    }
+                </script>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto p-6 text-center">
+            <p>&copy; 2025 KORES de VENEZUELA. Infografía generada para fines de visualización de proyecto.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const processLabel = (label) => {
+                if (label.length <= 16) {
+                    return label;
+                }
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                  return label.join(' ');
+                } else {
+                  return label;
+                }
+            };
+            
+            const koresColors = {
+                red: '#DC2626',
+                darkRed: '#B91C1C',
+                lightRed: '#F87171',
+                extraLightRed: '#FECACA',
+                gray: '#6B7280'
+            };
+
+            const membersByLevelCtx = document.getElementById('membersByLevelChart').getContext('2d');
+            new Chart(membersByLevelCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Miembro Básico', 'Nivel 1', 'Nivel 2', 'Nivel 3'],
+                    datasets: [{
+                        label: 'Número de Miembros',
+                        data: [2500, 1000, 400, 100],
+                        backgroundColor: [
+                            koresColors.extraLightRed,
+                            koresColors.lightRed,
+                            koresColors.red,
+                            koresColors.darkRed
+                        ],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                            }
+                        }
+                    }
+                }
+            });
+
+            const activityBySegmentCtx = document.getElementById('activityBySegmentChart').getContext('2d');
+            new Chart(activityBySegmentCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Miembro Básico', 'Nivel 1', 'Nivel 2', 'Nivel 3'],
+                    datasets: [{
+                        label: 'Interacciones por Oferta (Promedio)',
+                        data: [15, 45, 75, 90],
+                        backgroundColor: koresColors.red,
+                        borderColor: koresColors.darkRed,
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Interacciones'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             callbacks: {
+                                title: tooltipTitleCallback,
+                            }
+                        }
+                    }
+                }
+            });
+
+            const monthlyRegistrationsCtx = document.getElementById('monthlyRegistrationsChart').getContext('2d');
+            new Chart(monthlyRegistrationsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
+                    datasets: [{
+                        label: 'Nuevos Registros',
+                        data: [150, 180, 170, 200, 190, 220],
+                        borderColor: koresColors.red,
+                        backgroundColor: koresColors.extraLightRed,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Cantidad de Registros'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             callbacks: {
+                                title: tooltipTitleCallback,
+                            }
+                        }
+                    }
+                }
+            });
+
+            const retentionByLevelCtx = document.getElementById('retentionByLevelChart').getContext('2d');
+            new Chart(retentionByLevelCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        processLabel('Miembro Básico'),
+                        processLabel('Nivel 1'),
+                        processLabel('Nivel 2'),
+                        processLabel('Nivel 3')
+                    ],
+                    datasets: [{
+                        label: 'Tasa de Retención (%)',
+                        data: [60, 75, 85, 95],
+                        backgroundColor: [
+                            koresColors.extraLightRed,
+                            koresColors.lightRed,
+                            koresColors.red,
+                            koresColors.darkRed
+                        ],
+                        borderColor: koresColors.darkRed,
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Tasa de Retención (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             callbacks: {
+                                title: tooltipTitleCallback,
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

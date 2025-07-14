@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Roles y Permisos - KORES de VENEZUELA</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Carga de Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Un gris claro para el fondo */
+        }
+        /* Estilos para el modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh; /* Limita la altura del modal */
+            overflow-y: auto; /* Permite scroll si el contenido es largo */
+        }
+        .modal-close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #EF4444; /* red-500 */
+        }
+        .permission-row {
+            display: grid;
+            grid-template-columns: 1fr repeat(4, auto); /* Nombre + Ver, Crear, Editar, Eliminar */
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e2e8f0; /* gray-200 */
+        }
+        .permission-row:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-red-700 text-white p-4 shadow-md rounded-b-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- Logo de KORES con color de marca -->
+                <div class="bg-white text-red-700 font-bold text-xl p-2 rounded-lg mr-3">KORES</div>
+                <h1 class="text-2xl font-semibold">KORES de VENEZUELA</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-lg items-center">
+                <a href="index.html" class="bg-white text-red-700 font-bold py-2 px-4 rounded-lg hover:bg-red-100 transition duration-200">Volver a Infografía</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Dashboard</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Miembros</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Niveles</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Ofertas</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Auditoría</a>
+                <a href="#" class="hover:text-red-200 transition duration-200 flex items-center">
+                    <i class="fas fa-user-shield mr-2 text-2xl"></i>
+                    Admin, [Nombre Admin]
+                </a>
+            </nav>
+            <!-- Menú hamburguesa para móviles -->
+            <button class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal - Gestión de Roles y Permisos -->
+    <main class="flex-grow py-8 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-8">Gestión de Roles y Permisos</h2>
+            <p class="text-center text-gray-600 mb-10">Define roles y asigna permisos de acceso a las funcionalidades del sistema.</p>
+
+            <!-- Sección de Roles Existentes -->
+            <section class="bg-white p-6 rounded-xl shadow-md mb-8 overflow-x-auto">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-user-tag mr-3 text-red-600"></i> Roles de Administrador
+                </h3>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre del Rol</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descripción</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="roles-table-body">
+                        <!-- Fila de ejemplo 1: Administrador General -->
+                        <tr data-role-id="admin_general">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Administrador General</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Acceso completo a todas las funcionalidades del sistema.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-900 edit-permissions-btn" data-role-id="admin_general"><i class="fas fa-edit mr-1"></i> Editar Permisos</button>
+                            </td>
+                        </tr>
+                        <!-- Fila de ejemplo 2: Gestor de Ofertas -->
+                        <tr data-role-id="gestor_ofertas">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Gestor de Ofertas</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Puede crear, editar y eliminar ofertas y campañas.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-900 edit-permissions-btn" data-role-id="gestor_ofertas"><i class="fas fa-edit mr-1"></i> Editar Permisos</button>
+                            </td>
+                        </tr>
+                        <!-- Fila de ejemplo 3: Supervisor de Miembros -->
+                        <tr data-role-id="supervisor_miembros">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Supervisor de Miembros</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Puede ver y validar registros, y gestionar niveles.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-900 edit-permissions-btn" data-role-id="supervisor_miembros"><i class="fas fa-edit mr-1"></i> Editar Permisos</button>
+                            </td>
+                        </tr>
+                        <!-- Más filas de ejemplo aquí -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Sección de Usuarios Administrativos -->
+            <section class="bg-white p-6 rounded-xl shadow-md overflow-x-auto">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-users-cog mr-3 text-red-600"></i> Usuarios Administrativos
+                </h3>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre de Usuario</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Correo Electrónico</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rol Asignado</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="users-table-body">
+                        <!-- Fila de ejemplo 1 -->
+                        <tr data-user-id="user001">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Admin A</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">admin.a@kores.com</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" data-role-display="admin_general">Administrador General</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-900 assign-role-btn" data-user-id="user001"><i class="fas fa-user-tag mr-1"></i> Asignar Rol</button>
+                            </td>
+                        </tr>
+                        <!-- Fila de ejemplo 2 -->
+                        <tr data-user-id="user002">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Admin B</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">admin.b@kores.com</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" data-role-display="gestor_ofertas">Gestor de Ofertas</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-900 assign-role-btn" data-user-id="user002"><i class="fas fa-user-tag mr-1"></i> Asignar Rol</button>
+                            </td>
+                        </tr>
+                        <!-- Más filas de ejemplo aquí -->
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para Editar Permisos de Rol -->
+    <div id="permissions-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-button" id="close-permissions-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Editar Permisos para Rol: <span id="role-name-modal" class="text-red-600"></span></h3>
+
+            <form id="permissions-form" class="space-y-4">
+                <input type="hidden" id="current-role-id">
+                <div>
+                    <label for="role-name-edit" class="block text-sm font-medium text-gray-700 mb-1">Nombre del Rol</label>
+                    <input type="text" id="role-name-edit" name="role-name-edit"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200" required>
+                </div>
+                <div>
+                    <label for="role-description-edit" class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+                    <textarea id="role-description-edit" name="role-description-edit" rows="2"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200"></textarea>
+                </div>
+
+                <div class="border border-gray-200 p-4 rounded-lg bg-gray-50">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-lock mr-2 text-red-600"></i> Permisos Granulares
+                    </h4>
+                    <div class="permission-row font-semibold text-sm text-gray-700 border-b-2 border-gray-300 pb-2 mb-2">
+                        <div>Funcionalidad</div>
+                        <div class="text-center">Ver</div>
+                        <div class="text-center">Crear</div>
+                        <div class="text-center">Editar</div>
+                        <div class="text-center">Eliminar</div>
+                    </div>
+                    <div id="functionality-permissions-container">
+                        <!-- Permissions will be loaded here dynamically -->
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition duration-200" id="cancel-permissions-btn">Cancelar</button>
+                    <button type="submit"
+                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                        Guardar Permisos
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Asignar Rol a Usuario -->
+    <div id="assign-role-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-button" id="close-assign-role-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Asignar Rol a Usuario: <span id="user-name-modal" class="text-red-600"></span></h3>
+
+            <form id="assign-role-form" class="space-y-4">
+                <input type="hidden" id="current-user-id">
+                <div>
+                    <label for="new-user-role" class="block text-sm font-medium text-gray-700 mb-1">Seleccionar Nuevo Rol</label>
+                    <select id="new-user-role" name="new-user-role"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200" required>
+                        <option value="">Selecciona un rol</option>
+                        <!-- Roles will be loaded here dynamically -->
+                    </select>
+                </div>
+
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition duration-200" id="cancel-assign-role-btn">Cancelar</button>
+                    <button type="submit"
+                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                        Asignar Rol
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 text-center rounded-t-lg mt-8">
+        <div class="container mx-auto">
+            <p class="mb-2">&copy; 2025 KORES de VENEZUELA. Todos los derechos reservados.</p>
+            <p class="text-sm text-gray-400">Versión 1.0.0 | Soporte: soporte@kores.com</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Data de ejemplo (en una aplicación real, vendría de una API)
+            const rolesData = {
+                "admin_general": {
+                    name: "Administrador General",
+                    description: "Acceso completo a todas las funcionalidades del sistema.",
+                    permissions: {
+                        "dashboard": { view: true, create: true, edit: true, delete: true },
+                        "miembros": { view: true, create: true, edit: true, delete: true },
+                        "niveles": { view: true, create: true, edit: true, delete: true },
+                        "ofertas": { view: true, create: true, edit: true, delete: true },
+                        "auditoria": { view: true, create: false, edit: false, delete: false },
+                        "roles_permisos": { view: true, create: true, edit: true, delete: true }
+                    }
+                },
+                "gestor_ofertas": {
+                    name: "Gestor de Ofertas",
+                    description: "Puede crear, editar y eliminar ofertas y campañas.",
+                    permissions: {
+                        "dashboard": { view: true, create: false, edit: false, delete: false },
+                        "miembros": { view: true, create: false, edit: false, delete: false },
+                        "niveles": { view: true, create: false, edit: false, delete: false },
+                        "ofertas": { view: true, create: true, edit: true, delete: true },
+                        "auditoria": { view: true, create: false, edit: false, delete: false },
+                        "roles_permisos": { view: false, create: false, edit: false, delete: false }
+                    }
+                },
+                "supervisor_miembros": {
+                    name: "Supervisor de Miembros",
+                    description: "Puede ver y validar registros, y gestionar niveles.",
+                    permissions: {
+                        "dashboard": { view: true, create: false, edit: false, delete: false },
+                        "miembros": { view: true, create: false, edit: true, delete: false }, // Puede editar para validar
+                        "niveles": { view: true, create: true, edit: true, delete: false },
+                        "ofertas": { view: true, create: false, edit: false, delete: false },
+                        "auditoria": { view: true, create: false, edit: false, delete: false },
+                        "roles_permisos": { view: false, create: false, edit: false, delete: false }
+                    }
+                }
+            };
+
+            const usersData = {
+                "user001": { name: "Admin A", email: "admin.a@kores.com", roleId: "admin_general" },
+                "user002": { name: "Admin B", email: "admin.b@kores.com", roleId: "gestor_ofertas" },
+                "user003": { name: "Admin C", email: "admin.c@kores.com", roleId: "supervisor_miembros" }
+            };
+
+            const functionalities = {
+                "dashboard": "Dashboard",
+                "miembros": "Gestión de Miembros",
+                "niveles": "Gestión de Niveles",
+                "ofertas": "Gestión de Ofertas",
+                "auditoria": "Auditoría y Trazabilidad",
+                "roles_permisos": "Gestión de Roles y Permisos"
+            };
+
+            // Elementos del DOM para el modal de permisos
+            const permissionsModal = document.getElementById('permissions-modal');
+            const closePermissionsModalButton = document.getElementById('close-permissions-modal');
+            const roleNameModalSpan = document.getElementById('role-name-modal');
+            const currentRoleIdInput = document.getElementById('current-role-id');
+            const roleNameEditInput = document.getElementById('role-name-edit');
+            const roleDescriptionEditInput = document.getElementById('role-description-edit');
+            const functionalityPermissionsContainer = document.getElementById('functionality-permissions-container');
+            const permissionsForm = document.getElementById('permissions-form');
+            const cancelPermissionsButton = document.getElementById('cancel-permissions-btn');
+
+            // Elementos del DOM para el modal de asignar rol a usuario
+            const assignRoleModal = document.getElementById('assign-role-modal');
+            const closeAssignRoleModalButton = document.getElementById('close-assign-role-modal');
+            const userNameModalSpan = document.getElementById('user-name-modal');
+            const currentUserIdInput = document.getElementById('current-user-id');
+            const newUserRoleSelect = document.getElementById('new-user-role');
+            const assignRoleForm = document.getElementById('assign-role-form');
+            const cancelAssignRoleButton = document.getElementById('cancel-assign-role-btn');
+
+            // --- Funciones de Renderizado ---
+
+            function renderRolesTable() {
+                const tbody = document.getElementById('roles-table-body');
+                tbody.innerHTML = '';
+                for (const id in rolesData) {
+                    const role = rolesData[id];
+                    const row = document.createElement('tr');
+                    row.dataset.roleId = id;
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${role.name}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">${role.description}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button class="text-blue-600 hover:text-blue-900 edit-permissions-btn" data-role-id="${id}"><i class="fas fa-edit mr-1"></i> Editar Permisos</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+                attachRoleTableEventListeners();
+            }
+
+            function renderUsersTable() {
+                const tbody = document.getElementById('users-table-body');
+                tbody.innerHTML = '';
+                for (const id in usersData) {
+                    const user = usersData[id];
+                    const roleName = rolesData[user.roleId] ? rolesData[user.roleId].name : 'Sin Rol';
+                    const row = document.createElement('tr');
+                    row.dataset.userId = id;
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${user.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${user.email}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" data-role-display="${user.roleId}">${roleName}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button class="text-blue-600 hover:text-blue-900 assign-role-btn" data-user-id="${id}"><i class="fas fa-user-tag mr-1"></i> Asignar Rol</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+                attachUserTableEventListeners();
+            }
+
+            function loadPermissionsCheckboxes(rolePermissions) {
+                functionalityPermissionsContainer.innerHTML = '';
+                for (const key in functionalities) {
+                    const funcName = functionalities[key];
+                    const perms = rolePermissions[key] || { view: false, create: false, edit: false, delete: false };
+
+                    const row = document.createElement('div');
+                    row.classList.add('permission-row');
+                    row.innerHTML = `
+                        <div class="text-gray-800 font-medium">${funcName}</div>
+                        <div class="text-center">
+                            <input type="checkbox" data-func="${key}" data-perm="view" ${perms.view ? 'checked' : ''} class="h-4 w-4 text-red-600 rounded">
+                        </div>
+                        <div class="text-center">
+                            <input type="checkbox" data-func="${key}" data-perm="create" ${perms.create ? 'checked' : ''} class="h-4 w-4 text-red-600 rounded">
+                        </div>
+                        <div class="text-center">
+                            <input type="checkbox" data-func="${key}" data-perm="edit" ${perms.edit ? 'checked' : ''} class="h-4 w-4 text-red-600 rounded">
+                        </div>
+                        <div class="text-center">
+                            <input type="checkbox" data-func="${key}" data-perm="delete" ${perms.delete ? 'checked' : ''} class="h-4 w-4 text-red-600 rounded">
+                        </div>
+                    `;
+                    functionalityPermissionsContainer.appendChild(row);
+                }
+            }
+
+            function loadRolesForUserAssignment() {
+                newUserRoleSelect.innerHTML = '<option value="">Selecciona un rol</option>';
+                for (const id in rolesData) {
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = rolesData[id].name;
+                    newUserRoleSelect.appendChild(option);
+                }
+            }
+
+            // --- Event Listeners ---
+
+            function attachRoleTableEventListeners() {
+                document.querySelectorAll('.edit-permissions-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const roleId = this.dataset.roleId;
+                        const role = rolesData[roleId];
+                        if (role) {
+                            roleNameModalSpan.textContent = role.name;
+                            currentRoleIdInput.value = roleId;
+                            roleNameEditInput.value = role.name;
+                            roleDescriptionEditInput.value = role.description;
+                            loadPermissionsCheckboxes(role.permissions);
+                            permissionsModal.classList.remove('hidden');
+                        }
+                    });
+                });
+            }
+
+            function attachUserTableEventListeners() {
+                document.querySelectorAll('.assign-role-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const userId = this.dataset.userId;
+                        const user = usersData[userId];
+                        if (user) {
+                            userNameModalSpan.textContent = user.name;
+                            currentUserIdInput.value = userId;
+                            loadRolesForUserAssignment();
+                            // Select current role in dropdown
+                            newUserRoleSelect.value = user.roleId;
+                            assignRoleModal.classList.remove('hidden');
+                        }
+                    });
+                });
+            }
+
+            // Cerrar modal de permisos
+            closePermissionsModalButton.addEventListener('click', function() {
+                permissionsModal.classList.add('hidden');
+            });
+            cancelPermissionsButton.addEventListener('click', function() {
+                permissionsModal.classList.add('hidden');
+            });
+            permissionsModal.addEventListener('click', function(event) {
+                if (event.target === permissionsModal) {
+                    permissionsModal.classList.add('hidden');
+                }
+            });
+
+            // Manejar envío del formulario de permisos
+            permissionsForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const roleId = currentRoleIdInput.value;
+                const newRoleName = roleNameEditInput.value;
+                const newRoleDescription = roleDescriptionEditInput.value;
+                const updatedPermissions = {};
+
+                document.querySelectorAll('#functionality-permissions-container input[type="checkbox"]').forEach(checkbox => {
+                    const func = checkbox.dataset.func;
+                    const perm = checkbox.dataset.perm;
+                    if (!updatedPermissions[func]) {
+                        updatedPermissions[func] = { view: false, create: false, edit: false, delete: false };
+                    }
+                    updatedPermissions[func][perm] = checkbox.checked;
+                });
+
+                if (rolesData[roleId]) {
+                    rolesData[roleId].name = newRoleName;
+                    rolesData[roleId].description = newRoleDescription;
+                    rolesData[roleId].permissions = updatedPermissions;
+                    renderRolesTable(); // Re-render roles table to reflect name/description changes
+                    renderUsersTable(); // Re-render users table in case role names changed
+                    alert(`Permisos para el rol "${newRoleName}" guardados exitosamente.`);
+                    permissionsModal.classList.add('hidden');
+                    console.log(`Rol ${roleId} actualizado:`, rolesData[roleId]);
+                } else {
+                    alert("Error: Rol no encontrado.");
+                }
+            });
+
+            // Cerrar modal de asignar rol a usuario
+            closeAssignRoleModalButton.addEventListener('click', function() {
+                assignRoleModal.classList.add('hidden');
+            });
+            cancelAssignRoleButton.addEventListener('click', function() {
+                assignRoleModal.classList.add('hidden');
+            });
+            assignRoleModal.addEventListener('click', function(event) {
+                if (event.target === assignRoleModal) {
+                    assignRoleModal.classList.add('hidden');
+                }
+            });
+
+            // Manejar envío del formulario de asignar rol a usuario
+            assignRoleForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const userId = currentUserIdInput.value;
+                const newRoleId = newUserRoleSelect.value;
+
+                if (usersData[userId] && rolesData[newRoleId]) {
+                    usersData[userId].roleId = newRoleId;
+                    renderUsersTable(); // Re-render users table to reflect role change
+                    alert(`Rol asignado a "${usersData[userId].name}" exitosamente.`);
+                    assignRoleModal.classList.add('hidden');
+                    console.log(`Usuario ${userId} actualizado con rol: ${newRoleId}`);
+                } else {
+                    alert("Error: Usuario o rol no válido.");
+                }
+            });
+
+            // Renderizar las tablas al cargar la página
+            renderRolesTable();
+            renderUsersTable();
+        });
+    </script>
+</body>
+</html>

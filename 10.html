@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Auditoría - KORES de VENEZUELA</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Carga de Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Un gris claro para el fondo */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-red-700 text-white p-4 shadow-md rounded-b-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- Logo de KORES con color de marca -->
+                <div class="bg-white text-red-700 font-bold text-xl p-2 rounded-lg mr-3">KORES</div>
+                <h1 class="text-2xl font-semibold">KORES de VENEZUELA</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-lg items-center">
+                <a href="index.html" class="bg-white text-red-700 font-bold py-2 px-4 rounded-lg hover:bg-red-100 transition duration-200">Volver a Infografía</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Dashboard</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Miembros</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Niveles</a>
+                <a href="#" class="hover:text-red-200 transition duration-200">Ofertas</a>
+                <a href="#" class="hover:text-red-200 transition duration-200 flex items-center">
+                    <i class="fas fa-user-shield mr-2 text-2xl"></i>
+                    Admin, [Nombre Admin]
+                </a>
+            </nav>
+            <!-- Menú hamburguesa para móviles -->
+            <button class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal - Auditoría y Trazabilidad -->
+    <main class="flex-grow py-8 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-8">Registro de Auditoría</h2>
+            <p class="text-center text-gray-600 mb-10">Visualiza y filtra todas las acciones realizadas en el sistema.</p>
+
+            <!-- Sección de Filtros y Búsqueda -->
+            <section class="bg-white p-6 rounded-xl shadow-md mb-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-filter mr-3 text-red-600"></i> Filtros y Búsqueda de Auditoría
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Campo de búsqueda -->
+                    <div>
+                        <label for="search-log" class="block text-sm font-medium text-gray-700 mb-1">Buscar (Usuario, Acción)</label>
+                        <input type="text" id="search-log" placeholder="Ej. Admin A, Modificación"
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200">
+                    </div>
+                    <!-- Filtro por Tipo de Acción -->
+                    <div>
+                        <label for="filter-action-type" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Acción</label>
+                        <select id="filter-action-type"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200">
+                            <option value="">Todos los tipos</option>
+                            <option value="registro_miembro">Registro de Miembro</option>
+                            <option value="modificacion_nivel">Modificación de Nivel</option>
+                            <option value="creacion_oferta">Creación de Oferta</option>
+                            <option value="eliminacion_oferta">Eliminación de Oferta</option>
+                            <option value="actualizacion_perfil">Actualización de Perfil</option>
+                            <option value="suspension_cuenta">Suspensión de Cuenta</option>
+                        </select>
+                    </div>
+                    <!-- Filtro por Usuario Responsable -->
+                    <div>
+                        <label for="filter-responsible-user" class="block text-sm font-medium text-gray-700 mb-1">Usuario Responsable</label>
+                        <select id="filter-responsible-user"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200">
+                            <option value="">Todos los usuarios</option>
+                            <option value="Admin A">Admin A</option>
+                            <option value="Admin B">Admin B</option>
+                            <option value="Sistema">Sistema</option>
+                        </select>
+                    </div>
+                    <!-- Filtro por Fecha (Rango) -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="filter-date-start" class="block text-sm font-medium text-gray-700 mb-1">Fecha Inicio</label>
+                            <input type="date" id="filter-date-start"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200">
+                        </div>
+                        <div>
+                            <label for="filter-date-end" class="block text-sm font-medium text-gray-700 mb-1">Fecha Fin</label>
+                            <input type="date" id="filter-date-end"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-200">
+                        </div>
+                    </div>
+                </div>
+                <button class="mt-6 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50">
+                    Aplicar Filtros
+                </button>
+            </section>
+
+            <!-- Tabla de Logs de Auditoría -->
+            <section class="bg-white p-6 rounded-xl shadow-md overflow-x-auto">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-clipboard-list mr-3 text-red-600"></i> Historial de Acciones
+                </h3>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha y Hora</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usuario Responsable</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Acción</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Detalles de la Acción</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Miembro/Entidad Afectada</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="audit-logs-table-body">
+                        <!-- Fila de ejemplo 1 -->
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2025-07-12 10:30:00</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Admin A</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Modificación de Nivel</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Miembro 'María Rojas' modificado de Nivel Básico a Nivel 1.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">KRS-1001 (María Rojas)</td>
+                        </tr>
+                        <!-- Fila de ejemplo 2 -->
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2025-07-11 15:45:00</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Sistema</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Registro de Miembro</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Nuevo miembro 'Juan Pérez' registrado y asignado a Nivel Básico.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">KRS-1009 (Juan Pérez)</td>
+                        </tr>
+                        <!-- Fila de ejemplo 3 -->
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2025-07-10 09:00:00</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Admin B</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Creación de Oferta</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Oferta 'Descuento Verano KORES' creada para todos los niveles.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">offer001 (Descuento Verano KORES)</td>
+                        </tr>
+                        <!-- Fila de ejemplo 4 -->
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2025-07-09 11:20:00</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Admin A</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Suspensión de Cuenta</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">Cuenta de 'Elena Sánchez' suspendida por inactividad prolongada.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">KRS-1007 (Elena Sánchez)</td>
+                        </tr>
+                        <!-- Más filas de ejemplo aquí -->
+                    </tbody>
+                </table>
+                <!-- Paginación -->
+                <div class="flex justify-center mt-6 space-x-2">
+                    <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition duration-200">1</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition duration-200">2</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition duration-200">3</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition duration-200"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 text-center rounded-t-lg mt-8">
+        <div class="container mx-auto">
+            <p class="mb-2">&copy; 2025 KORES de VENEZUELA. Todos los derechos reservados.</p>
+            <p class="text-sm text-gray-400">Versión 1.0.0 | Soporte: soporte@kores.com</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const auditLogsTableBody = document.getElementById('audit-logs-table-body');
+            const searchLogInput = document.getElementById('search-log');
+            const filterActionTypeSelect = document.getElementById('filter-action-type');
+            const filterResponsibleUserSelect = document.getElementById('filter-responsible-user');
+            const filterDateStartInput = document.getElementById('filter-date-start');
+            const filterDateEndInput = document.getElementById('filter-date-end');
+            const applyFiltersButton = document.querySelector('section.bg-white button');
+
+            // Sample audit log data (in a real application, this would come from an API)
+            const allAuditLogs = [
+                { datetime: "2025-07-12 10:30:00", user: "Admin A", actionType: "modificacion_nivel", details: "Miembro 'María Rojas' modificado de Nivel Básico a Nivel 1.", affectedEntity: "KRS-1001 (María Rojas)" },
+                { datetime: "2025-07-11 15:45:00", user: "Sistema", actionType: "registro_miembro", details: "Nuevo miembro 'Juan Pérez' registrado y asignado a Nivel Básico.", affectedEntity: "KRS-1009 (Juan Pérez)" },
+                { datetime: "2025-07-10 09:00:00", user: "Admin B", actionType: "creacion_oferta", details: "Oferta 'Descuento Verano KORES' creada para todos los niveles.", affectedEntity: "offer001 (Descuento Verano KORES)" },
+                { datetime: "2025-07-09 11:20:00", user: "Admin A", actionType: "suspension_cuenta", details: "Cuenta de 'Elena Sánchez' suspendida por inactividad prolongada.", affectedEntity: "KRS-1007 (Elena Sánchez)" },
+                { datetime: "2025-07-08 14:00:00", user: "Admin B", actionType: "eliminacion_oferta", details: "Oferta 'Liquidación Fin de Temporada' eliminada.", affectedEntity: "offer005 (Liquidación Fin de Temporada)" },
+                { datetime: "2025-07-07 10:15:00", user: "Sistema", actionType: "actualizacion_perfil", details: "Perfil de 'Pedro Gómez' actualizado (teléfono).", affectedEntity: "KRS-1002 (Pedro Gómez)" },
+                { datetime: "2025-07-06 16:30:00", user: "Admin A", actionType: "modificacion_nivel", details: "Miembro 'Laura Díaz' ascendido de Nivel 1 a Nivel 2.", affectedEntity: "KRS-1003 (Laura Díaz)" },
+                { datetime: "2025-07-05 08:00:00", user: "Sistema", actionType: "registro_miembro", details: "Nuevo miembro 'Sofía Martínez' registrado.", affectedEntity: "KRS-1005 (Sofía Martínez)" },
+            ];
+
+            let filteredLogs = [...allAuditLogs]; // Initialize with all logs
+            const itemsPerPage = 5; // Number of items per page for pagination
+            let currentPage = 1;
+
+            // Function to render the audit logs table
+            function renderAuditLogsTable() {
+                auditLogsTableBody.innerHTML = ''; // Clear existing rows
+
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const paginatedLogs = filteredLogs.slice(startIndex, endIndex);
+
+                paginatedLogs.forEach(log => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${log.datetime}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${log.user}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${log.actionType.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase())}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">${log.details}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${log.affectedEntity}</td>
+                    `;
+                    auditLogsTableBody.appendChild(row);
+                });
+                renderPaginationButtons();
+            }
+
+            // Function to apply filters
+            function applyFilters() {
+                const searchTerm = searchLogInput.value.toLowerCase();
+                const filterActionType = filterActionTypeSelect.value;
+                const filterResponsibleUser = filterResponsibleUserSelect.value;
+                const filterDateStart = filterDateStartInput.value;
+                const filterDateEnd = filterDateEndInput.value;
+
+                filteredLogs = allAuditLogs.filter(log => {
+                    const logDate = new Date(log.datetime.split(' ')[0]); // Get only the date part
+
+                    const matchesSearch = log.user.toLowerCase().includes(searchTerm) ||
+                                          log.details.toLowerCase().includes(searchTerm) ||
+                                          log.actionType.toLowerCase().includes(searchTerm);
+                    const matchesActionType = filterActionType === "" || log.actionType === filterActionType;
+                    const matchesResponsibleUser = filterResponsibleUser === "" || log.user === filterResponsibleUser;
+                    const matchesDateStart = filterDateStart === "" || logDate >= new Date(filterDateStart);
+                    const matchesDateEnd = filterDateEnd === "" || logDate <= new Date(filterDateEnd);
+
+                    return matchesSearch && matchesActionType && matchesResponsibleUser && matchesDateStart && matchesDateEnd;
+                });
+                currentPage = 1; // Reset to first page after applying filters
+                renderAuditLogsTable();
+            }
+
+            // Event listener for filter button
+            applyFiltersButton.addEventListener('click', applyFilters);
+
+            // Event listeners for filter changes (optional, for real-time filtering)
+            searchLogInput.addEventListener('keyup', applyFilters);
+            filterActionTypeSelect.addEventListener('change', applyFilters);
+            filterResponsibleUserSelect.addEventListener('change', applyFilters);
+            filterDateStartInput.addEventListener('change', applyFilters);
+            filterDateEndInput.addEventListener('change', applyFilters);
+
+            // Pagination functions
+            function renderPaginationButtons() {
+                const paginationContainer = document.querySelector('.flex.justify-center.mt-6.space-x-2');
+                paginationContainer.innerHTML = '';
+                const totalPages = Math.ceil(filteredLogs.length / itemsPerPage);
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const button = document.createElement('button');
+                    button.textContent = i;
+                    button.classList.add('px-4', 'py-2', 'rounded-lg', 'transition', 'duration-200');
+                    if (i === currentPage) {
+                        button.classList.add('bg-red-600', 'text-white');
+                        button.classList.remove('bg-gray-200', 'text-gray-700');
+                    } else {
+                        button.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                        button.classList.remove('bg-red-600', 'text-white');
+                    }
+                    button.addEventListener('click', () => {
+                        currentPage = i;
+                        renderAuditLogsTable();
+                    });
+                    paginationContainer.appendChild(button);
+                }
+
+                // Add Next button if needed
+                if (currentPage < totalPages) {
+                    const nextButton = document.createElement('button');
+                    nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                    nextButton.classList.add('px-4', 'py-2', 'bg-gray-200', 'text-gray-700', 'rounded-lg', 'hover:bg-gray-300', 'transition', 'duration-200');
+                    nextButton.addEventListener('click', () => {
+                        currentPage++;
+                        renderAuditLogsTable();
+                    });
+                    paginationContainer.appendChild(nextButton);
+                }
+            }
+
+            // Initial render of the table
+            renderAuditLogsTable();
+        });
+    </script>
+</body>
+</html>

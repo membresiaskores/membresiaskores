@@ -1,467 +1,1477 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infografía: Módulo de Gestión de Miembros KORES</title>
+    <title>SPEED - Demo Completo (Super Admin y Catálogos RN)</title>
+    <!-- Carga de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuración de Tailwind y estilos básicos -->
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F3F4F6;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 450px;
-            height: 300px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 350px;
-            }
-        }
-        .kores-card {
-            background-color: white;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-        }
-        .kores-pyramid-level {
-            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
-            padding: 1.5rem 2rem;
-            text-align: center;
-            font-weight: 600;
-            color: white;
-        }
-        .flowchart-item {
-            border: 2px solid #D1D5DB;
-            background-color: #F9FAFB;
-            border-radius: 0.5rem;
-            padding: 1rem;
-            text-align: center;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f4f7f9; }
+        .scroll-area { max-height: calc(100vh - 8rem); overflow-y: auto; }
+        .docente-card { border-left: 5px solid #10b981; }
+        .coordinador-card { border-left: 5px solid #3b82f6; }
+        .admin-card { border-left: 5px solid #f97316; }
+        .super-admin-card { border-left: 5px solid #7c3aed; } /* Púrpura para Super Admin */
+        /* Estilos para pestañas */
+        .tab-button {
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
             font-weight: 500;
-            position: relative;
         }
-        .flowchart-arrow {
-            font-size: 2rem;
-            color: #9CA3AF;
-            margin: 0.5rem 0;
-            transform: rotate(90deg);
+        .tab-button.active {
+            border-color: #10b981; /* Emerald for active tab */
+            color: #047857;
+            font-weight: 700;
         }
-        @media (min-width: 1024px) {
-            .flowchart-arrow {
-                transform: rotate(0deg);
-                margin: 0 1rem;
-            }
+        .metric-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        .metric-card:hover {
+            transform: translateY(-2px);
         }
     </style>
 </head>
-<body class="text-gray-800">
+<body class="min-h-screen">
 
-    <header class="bg-red-700 text-white sticky top-0 z-50 shadow-lg">
-        <div class="container mx-auto p-4 flex justify-between items-center">
-            <h1 class="text-2xl font-bold">KORES: Plataforma de Miembros</h1>
-            <nav class="hidden md:flex space-x-6">
-                <a href="#vision" class="hover:text-red-200">Visión</a>
-                <a href="#features" class="hover:text-red-200">Funcionalidades</a>
-                <a href="#data" class="hover:text-red-200">Datos</a>
-                <a href="#metrics-trends" class="hover:text-red-200">Métricas y Tendencias</a>
-                <a href="#impact" class="hover:text-red-200">Impacto</a>
-                <a href="#links" class="hover:text-red-200">Enlaces</a>
-            </nav>
-        </div>
-    </header>
+    <div id="app" class="h-screen flex flex-col">
+        <!-- Main content loaded by JS -->
+    </div>
 
-    <main class="container mx-auto p-4 md:p-8">
-
-        <section id="vision" class="text-center my-12 scroll-mt-20">
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Transformando la Interacción con el Cliente</h2>
-            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-8">
-                El nuevo módulo de gestión de miembros está diseñado para optimizar la comunicación, personalizar beneficios y escalar la base de clientes de KORES de VENEZUELA de manera eficiente.
-            </p>
-            <div class="kores-card max-w-sm mx-auto">
-                <p class="text-gray-500 text-lg">Meta Inicial de Clientes Activos</p>
-                <p class="text-7xl font-extrabold text-red-600">4,000+</p>
-                <p class="text-gray-500 mt-2">Un sistema preparado para crecer.</p>
-            </div>
-        </section>
-
-        <div class="my-16 border-t border-gray-200"></div>
-
-        <section id="pyramid" class="my-12 scroll-mt-20">
-             <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">La Pirámide de Gestión de Miembros</h2>
-            <div class="max-w-md mx-auto space-y-1">
-                <div class="kores-pyramid-level bg-red-700" style="width: 100%;">Reducción de Carga Administrativa</div>
-                <div class="kores-pyramid-level bg-red-600" style="width: 90%; margin: auto;">Optimización de Interacción</div>
-                <div class="kores-pyramid-level bg-red-500" style="width: 80%; margin: auto;">Personalización de Beneficios</div>
-                <div class="kores-pyramid-level bg-red-400" style="width: 70%; margin: auto;">Segmentación de Miembros</div>
-                <div class="kores-pyramid-level bg-red-300 text-gray-900" style="width: 60%; margin: auto;">Registro de Miembros</div>
-            </div>
-            <p class="text-center mt-6 text-gray-600 max-w-2xl mx-auto">
-                Esta estructura jerárquica muestra cómo cada nivel de funcionalidad se construye sobre el anterior, culminando en una gestión automatizada y eficiente que reduce la carga administrativa.
-            </p>
-        </section>
-
-        <div class="my-16 border-t border-gray-200"></div>
-        
-        <section id="features" class="my-12 scroll-mt-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">Flujo de Funcionalidades Clave</h2>
-            <p class="text-center text-gray-600 mb-12">Desde el registro del cliente hasta la auditoría administrativa, el sistema cubre todo el ciclo de vida de la membresía.</p>
-            <div class="flex flex-col lg:flex-row items-center justify-center space-y-4 lg:space-y-0 lg:space-x-4">
-                <div class="flowchart-item">
-                    <p class="font-bold text-red-600">1. Cliente</p>
-                    <p>Accede a la web/app y se registra de forma autónoma.</p>
-                </div>
-                <div class="flowchart-arrow">➔</div>
-                <div class="flowchart-item">
-                    <p class="font-bold text-red-600">2. Sistema</p>
-                    <p>Asigna "Miembro Básico" y valida el registro.</p>
-                </div>
-                <div class="flowchart-arrow">➔</div>
-                <div class="flowchart-item">
-                     <p class="font-bold text-red-600">3. KORES Admin</p>
-                    <p>Define niveles, gestiona ofertas y supervisa.</p>
-                </div>
-                <div class="flowchart-arrow">➔</div>
-                <div class="flowchart-item">
-                     <p class="font-bold text-red-600">4. Auditoría</p>
-                    <p>El sistema registra todas las acciones para trazabilidad.</p>
-                </div>
-            </div>
-        </section>
-
-        <div class="my-16 border-t border-gray-200"></div>
-
-        <section id="data" class="my-12 scroll-mt-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">El Poder de la Segmentación en Datos</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="kores-card">
-                    <h3 class="text-2xl font-bold text-center mb-4">Miembros por Nivel</h3>
-                    <p class="text-center text-gray-600 mb-4">Visualizar la distribución de clientes permite crear estrategias de marketing enfocadas en mover miembros a niveles superiores.</p>
-                    <div class="chart-container">
-                        <canvas id="membersByLevelChart"></canvas>
-                    </div>
-                </div>
-                <div class="kores-card">
-                    <h3 class="text-2xl font-bold text-center mb-4">Actividad y Participación por Segmento</h3>
-                    <p class="text-center text-gray-600 mb-4">Comprender qué nivel de membresía interactúa más con las ofertas y beneficios es clave para medir el ROI y la fidelización.</p>
-                    <div class="chart-container">
-                        <canvas id="activityBySegmentChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="my-16 border-t border-gray-200"></div>
-
-        <section id="metrics-trends" class="my-12 scroll-mt-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Métricas Clave y Tendencias</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="kores-card">
-                    <h3 class="text-2xl font-bold text-center mb-4">Tasa de Conversión de Registro</h3>
-                    <p class="text-center text-gray-600 mb-4">La eficiencia en la conversión de visitantes a miembros es un indicador crucial del atractivo de la plataforma.</p>
-                    <div class="text-center">
-                        <p class="text-7xl font-extrabold text-red-600">78%</p>
-                        <p class="text-gray-500 mt-2">de visitantes se convierten en miembros.</p>
-                    </div>
-                </div>
-                <div class="kores-card">
-                    <h3 class="text-2xl font-bold text-center mb-4">Nuevos Registros Mensuales</h3>
-                    <p class="text-center text-gray-600 mb-4">Monitorear el crecimiento de la base de miembros a lo largo del tiempo permite identificar patrones y el impacto de campañas de adquisición.</p>
-                    <div class="chart-container">
-                        <canvas id="monthlyRegistrationsChart"></canvas>
-                    </div>
-                </div>
-                <div class="kores-card lg:col-span-2">
-                    <h3 class="text-2xl font-bold text-center mb-4">Tasa de Retención por Nivel</h3>
-                    <p class="text-center text-gray-600 mb-4">La retención de miembros es vital. Este gráfico muestra cómo los niveles superiores tienden a tener una mayor lealtad, validando los beneficios ofrecidos.</p>
-                    <div class="chart-container" style="max-width: 700px; height: 400px;">
-                        <canvas id="retentionByLevelChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="my-16 border-t border-gray-200"></div>
-
-        <section id="impact" class="my-12 scroll-mt-20 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12">Impacto y Valor para el Negocio</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="kores-card">
-                    <p class="text-5xl mb-4">⚙️</p>
-                    <h3 class="text-xl font-bold mb-2">Eficiencia Operativa</h3>
-                    <p class="text-gray-600">La automatización del registro y la gestión de niveles reduce significativamente la carga administrativa manual.</p>
-                </div>
-                <div class="kores-card">
-                    <p class="text-5xl mb-4">🎯</p>
-                    <h3 class="text-xl font-bold mb-2">Marketing de Precisión</h3>
-                    <p class="text-gray-600">La segmentación permite crear y dirigir ofertas exclusivas a los grupos de clientes más relevantes, aumentando la conversión.</p>
-                </div>
-                <div class="kores-card">
-                    <p class="text-5xl mb-4">📈</p>
-                    <h3 class="text-xl font-bold mb-2">Decisiones Basadas en Datos</h3>
-                    <p class="text-gray-600">Los reportes sobre actividad y participación por nivel ofrecen insights valiosos para la estrategia comercial y de fidelización.</p>
-                </div>
-            </div>
-        </section>
-
-        <div class="my-16 border-t border-gray-200"></div>
-
-        <!-- New section for links -->
-        <section id="links" class="my-12 scroll-mt-20 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-8">Enlaces Útiles</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-4xl mx-auto">
-                <script>
-                    const pageTitles = {
-                        "0.html": "Inicio",
-                        "1.html": "Registro",
-                        "2.html": "Mi Perfil",
-                        "3.html": "Ofertas Especiales",
-                        "4.html": "Mis Beneficios Exclusivos",
-                        "5.html": "Dashboard Administrativo",
-                        "6.html": "Supervisión de Registros",
-                        "7.html": "Gestión de Niveles",
-                        "8.html": "Gestión de Ofertas",
-                        "9.html": "Gestión Masiva de Miembros",
-                        "10.html": "Registro de Auditoría",
-                        "11.html": "Gestión de Roles y Permisos",
-                        "12.html": "FAQ y Chatbot",
-                        "13.html": "Juegos Interactivos con Premios",
-                        "14.html": "Cuestionario KORES"
-                    };
-
-                    for (let i = 0; i <= 14; i++) {
-                        const fileName = `${i}.html`;
-                        const title = pageTitles[fileName] || `Página ${i}`; // Fallback for pages without specific titles
-                        document.write(`
-                            <a href="${fileName}" class="kores-card flex flex-col items-center justify-center p-4 hover:bg-red-50 transition-colors duration-200">
-                                <span class="text-4xl mb-2">📄</span>
-                                <span class="text-lg font-semibold text-red-600">${title}</span>
-                            </a>
-                        `);
-                    }
-                </script>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-gray-800 text-white mt-16">
-        <div class="container mx-auto p-6 text-center">
-            <p>&copy; 2025 KORES de VENEZUELA. Infografía generada para fines de visualización de proyecto.</p>
-        </div>
-    </footer>
-    
+    <!-- Script de JavaScript y Lógica de Negocio -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        // --- DATA SIMULADA INTERNA ---
+        const SIMULATED_DATA = {
+            users: [
+                { id: 'u1', name: 'Dr. Alejandro Soto', role: 'docente', area: 'Sistemas', university: 'U-TECH', email: 'a.soto@speed.edu' },
+                { id: 'u3', name: 'Lic. Carla Reyes', role: 'coordinador', area: 'Sistemas', university: 'U-TECH', email: 'c.reyes@speed.edu' },
+                { id: 'u4', name: 'Admin. Institucional', role: 'admin', area: 'Central', university: 'U-TECH', email: 'admin@speed.edu' },
+                { id: 'u5', name: 'SA. Global', role: 'super_admin', area: 'Global', university: 'Global', email: 'superadmin@speed.edu' }
+            ],
+            // Datos de Planificación: contiene los submodulos (Carga/Edición, Aprobación)
+            planning: [
+                { id: 'p1', docenteId: 'u1', course: 'Algoritmos Avanzados', period: '2025-1', status: 'aprobada', units: 4, hours: 64, model: 'Proyectos Integradores 80/20', resources: ['IDE', 'Repositorio Git'], files: ['Syllabus.pdf'] },
+                { id: 'p2', docenteId: 'u1', course: 'Desarrollo Web Fullstack', period: '2025-1', status: 'pendiente', units: 5, hours: 80, model: 'Evaluación Continua 70/30', resources: ['Hosting Cloud', 'Licencias SW'], files: [] },
+                { id: 'p3', docenteId: 'u1', course: 'Introducción a la IA', period: '2025-1', status: 'aprobada', units: 3, hours: 48, model: 'Evaluación Continua 70/30', resources: ['IDE'], files: [] },
+                { id: 'p4', docenteId: 'u1', course: 'Cálculo', period: '2025-1', status: 'aprobada', units: 5, hours: 80, model: 'Evaluación Continua 70/30', resources: ['IDE', 'Repositorio Git'], files: ['Syllabus.pdf'] }
+            ],
+            // Datos de Ejecución: contiene los submodulos (Registro, Evidencias, Reflexión)
+            execution: [
+                { id: 'e1', planningId: 'p1', week: 1, executed: 4, deviation: 0, reflection: 'Clase inicial exitosa.', evidence: ['Clase_1_Presentacion.pdf'] },
+                { id: 'e2', planningId: 'p1', week: 2, executed: 3, deviation: 1, reflection: 'Ajuste de ritmo por atraso de 1hr.', evidence: [] },
+                { id: 'e3', planningId: 'p3', week: 1, executed: 3, deviation: 0, reflection: 'Inicio de la unidad 1', evidence: [] },
+                { id: 'e4', planningId: 'p4', week: 1, executed: 2, deviation: 3, reflection: 'Semana de adaptación, muchas dudas.', evidence: [] },
+            ],
+            // Datos para Catálogos y Monitoreo (Centralizados por el Admin)
+            catalogs: {
+                courses: ['Algoritmos Avanzados', 'Desarrollo Web Fullstack', 'Cálculo Multivariable', 'Estructuras Discretas'],
+                models: ['Evaluación Continua 70/30', 'Proyectos Integradores 80/20', 'Aprendizaje Basado en Retos'],
+                resources: ['IDE', 'Repositorio Git', 'Hosting Cloud', 'Licencias SW', 'Laboratorio'],
+                umbrales: { minCompliance: 70, maxDeviation: 10 } // RN-063 (70%) y RN-061 (10% de las horas totales del plan)
+            },
+            // Datos para Administración Central (Solo Super Admin)
+            centralAdmin: {
+                universities: ['U-TECH', 'U-GLOBAL', 'U-STATE'],
+                areas: ['Sistemas', 'Administración', 'Ingeniería Civil', 'Global'],
+                totalPlans: 120, // Simulacón para Admin/SA
+                globalCompliance: 85, // Simulacón para Admin/SA
+                highDeviationAlerts: 15, // Simulacón para Admin/SA
+            }
+        };
 
-            const processLabel = (label) => {
-                if (label.length <= 16) {
-                    return label;
-                }
-                const words = label.split(' ');
-                let lines = [];
-                let currentLine = '';
-                for (const word of words) {
-                    if ((currentLine + ' ' + word).trim().length > 16) {
-                        lines.push(currentLine.trim());
-                        currentLine = word;
-                    } else {
-                        currentLine = (currentLine + ' ' + word).trim();
-                    }
-                }
-                if (currentLine) {
-                    lines.push(currentLine.trim());
-                }
-                return lines;
-            };
+        // --- ESTADO GLOBAL ---
+        let currentUser = null;
+        let activeModule = 'dashboard';
+        let activeSubModule = '';
+        let currentDetailId = null; 
 
-            const tooltipTitleCallback = (tooltipItems) => {
-                const item = tooltipItems[0];
-                let label = item.chart.data.labels[item.dataIndex];
-                if (Array.isArray(label)) {
-                  return label.join(' ');
-                } else {
-                  return label;
-                }
-            };
+        // --- FUNCIONES DE AUTENTICACIÓN/NAVEGACIÓN ---
+
+        /** Simula el inicio de sesión y establece el usuario actual. */
+        function login(userId) {
+            currentUser = SIMULATED_DATA.users.find(u => u.id === userId);
+            if (currentUser) {
+                activeModule = 'dashboard';
+                activeSubModule = '';
+                renderApp();
+            }
+        }
+
+        /** Cierra la sesión y vuelve a la pantalla de login. */
+        function logout() {
+            currentUser = null;
+            currentDetailId = null;
+            renderApp();
+        }
+
+        /** Navega a un módulo/submódulo y renderiza. */
+        function navigate(module, subModule = '', detailId = null) {
+            activeModule = module;
             
-            const koresColors = {
-                red: '#DC2626',
-                darkRed: '#B91C1C',
-                lightRed: '#F87171',
-                extraLightRed: '#FECACA',
-                gray: '#6B7280'
+            // Lógica para establecer el submódulo por defecto si no se especifica
+            if (!subModule) {
+                switch (module) {
+                    case 'planificacion':
+                        subModule = currentUser.role === 'docente' ? 'carga_edicion' : 'aprobacion';
+                        break;
+                    case 'ejecucion':
+                        subModule = 'registro';
+                        break;
+                    case 'monitoreo':
+                        subModule = 'cumplimiento_desviacion';
+                        break;
+                    case 'catalogos':
+                        subModule = 'cursos_modelos';
+                        break;
+                    case 'admin_central':
+                        subModule = 'universidades';
+                        break;
+                    default:
+                        subModule = '';
+                }
+            }
+            
+            activeSubModule = subModule;
+            currentDetailId = detailId;
+            renderContent();
+        }
+
+        /** Renderiza la vista principal o la pantalla de login. */
+        function renderApp() {
+            const appDiv = document.getElementById('app');
+            if (!currentUser) {
+                appDiv.innerHTML = renderLoginScreen();
+            } else {
+                appDiv.innerHTML = renderMainLayout();
+                renderContent();
+            }
+        }
+
+        // --- RENDERIZACIÓN DE LAYOUTS ---
+
+        /** Renderiza la pantalla de inicio de sesión. */
+        function renderLoginScreen() {
+            return `
+                <div class="flex items-center justify-center min-h-screen bg-gray-100 p-4">
+                    <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl border-t-8 border-emerald-500">
+                        <div class="text-center mb-6">
+                            <h1 class="text-3xl font-bold text-gray-800">SPEED <span class="text-emerald-600">(Demo)</span></h1>
+                            <p class="text-gray-500 mt-1">Planificación y Ejecución Docente</p>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-4 text-gray-700">Seleccionar Rol de Usuario</h2>
+                        
+                        <!-- Lista de Roles para Login -->
+                        ${SIMULATED_DATA.users.map(user => `
+                            <button onclick="login('${user.id}')"
+                                class="w-full mb-3 p-4 flex items-center justify-between rounded-lg transition duration-200 ease-in-out shadow-md
+                                ${user.role === 'docente' ? 'bg-emerald-50 hover:bg-emerald-100 docente-card' : ''}
+                                ${user.role === 'coordinador' ? 'bg-blue-50 hover:bg-blue-100 coordinador-card' : ''}
+                                ${user.role === 'admin' ? 'bg-orange-50 hover:bg-orange-100 admin-card' : ''}
+                                ${user.role === 'super_admin' ? 'bg-purple-50 hover:bg-purple-100 super-admin-card' : ''}
+                            ">
+                                <div>
+                                    <p class="font-medium text-gray-800">${user.name}</p>
+                                    <p class="text-sm text-gray-500 capitalize">${user.role.replace('_', ' ')} (${user.area})</p>
+                                </div>
+                                <span class="text-xl font-bold
+                                    ${user.role === 'docente' ? 'text-emerald-600' : ''}
+                                    ${user.role === 'coordinador' ? 'text-blue-600' : ''}
+                                    ${user.role === 'admin' ? 'text-orange-600' : ''}
+                                    ${user.role === 'super_admin' ? 'text-purple-600' : ''}
+                                ">
+                                    &#8594;
+                                </span>
+                            </button>
+                        `).join('')}
+                        
+                        <p class="text-xs text-center text-gray-400 mt-6">Demo completo de módulos y sub-módulos.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        /** Renderiza la estructura principal de la aplicación. */
+        function renderMainLayout() {
+            const roleColor = currentUser.role === 'docente' ? 'emerald' : currentUser.role === 'coordinador' ? 'blue' : currentUser.role === 'admin' ? 'orange' : 'purple';
+            return `
+                <!-- Header (Barra de Navegación) -->
+                <header class="bg-white shadow-md p-4 flex justify-between items-center z-10">
+                    <div class="flex items-center">
+                        <span class="text-2xl font-bold text-gray-800">SPEED</span>
+                        <span class="ml-2 text-xs font-semibold uppercase px-2 py-0.5 rounded-full text-${roleColor}-700 bg-${roleColor}-100">${currentUser.role.replace('_', ' ')}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-sm text-gray-600 mr-4 hidden sm:inline">Hola, ${currentUser.name}</span>
+                        <button onclick="logout()" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition duration-150 shadow-md">
+                            Salir
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Contenido Principal con Sidebar -->
+                <div class="flex-grow flex overflow-hidden">
+                    <!-- Sidebar (Menú de Navegación) -->
+                    <aside class="w-64 bg-gray-800 text-white p-4 flex-shrink-0">
+                        ${renderSidebarMenu()}
+                    </aside>
+
+                    <!-- Área de Contenido -->
+                    <main id="content-area" class="flex-grow p-6 scroll-area bg-gray-50">
+                        <!-- Contenido dinámico se inserta aquí -->
+                    </main>
+                </div>
+            `;
+        }
+        
+        /** Genera el menú de navegación lateral basado en el rol. */
+        function renderSidebarMenu() {
+            const items = {
+                all: [
+                    { id: 'dashboard', name: 'Dashboard', icon: '🏠' }
+                ],
+                docente: [
+                    { id: 'planificacion', name: '1. Planificación', icon: '📋' },
+                    { id: 'ejecucion', name: '2. Ejecución', icon: '✍️' },
+                    { id: 'monitoreo', name: '3. Monitoreo', icon: '📊' }
+                ],
+                coordinador: [
+                    { id: 'planificacion', name: '1. Planificación', icon: '📋' },
+                    { id: 'monitoreo', name: '3. Monitoreo', icon: '📊' }
+                ],
+                admin: [
+                    { id: 'catalogos', name: '4. Catálogos', icon: '⚙️' },
+                    { id: 'monitoreo', name: '3. Monitoreo', icon: '📊' }
+                ],
+                super_admin: [
+                    { id: 'admin_central', name: '5. Administración Central', icon: '🏛️' },
+                    { id: 'catalogos', name: '4. Catálogos', icon: '⚙️' },
+                    { id: 'monitoreo', name: '3. Monitoreo', icon: '📊' }
+                ]
             };
 
-            const membersByLevelCtx = document.getElementById('membersByLevelChart').getContext('2d');
-            new Chart(membersByLevelCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Miembro Básico', 'Nivel 1', 'Nivel 2', 'Nivel 3'],
-                    datasets: [{
-                        label: 'Número de Miembros',
-                        data: [2500, 1000, 400, 100],
-                        backgroundColor: [
-                            koresColors.extraLightRed,
-                            koresColors.lightRed,
-                            koresColors.red,
-                            koresColors.darkRed
-                        ],
-                        borderColor: '#FFFFFF',
-                        borderWidth: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                        },
-                        tooltip: {
-                            callbacks: {
-                                title: tooltipTitleCallback,
-                            }
-                        }
+            const menu = [...items.all, ...(items[currentUser.role] || [])].sort((a, b) => {
+                if (a.id === 'dashboard') return -1;
+                if (b.id === 'dashboard') return 1;
+                return a.name.localeCompare(b.name);
+            });
+            
+            return menu.map(item => `
+                <button onclick="navigate('${item.id}')"
+                    class="w-full text-left flex items-center p-3 my-1 rounded-lg transition duration-150 
+                    ${activeModule === item.id ? 'bg-gray-700 font-bold' : 'hover:bg-gray-700/50'}">
+                    <span class="mr-3">${item.icon}</span> ${item.name}
+                </button>
+            `).join('');
+        }
+
+        // --- RENDERIZACIÓN DE CONTENIDO ---
+
+        /** Renderiza el contenido del módulo activo. */
+        function renderContent() {
+            const contentArea = document.getElementById('content-area');
+            if (!contentArea) return;
+
+            let html = '';
+            let title = '';
+
+            switch (activeModule) {
+                case 'dashboard':
+                    title = 'Panel Principal';
+                    // La lógica del dashboard se diferencia por rol aquí
+                    html = renderDashboard(); 
+                    break;
+                case 'planificacion':
+                    title = 'Módulo 1: Planificación';
+                    html = renderPlanningModule();
+                    break;
+                case 'ejecucion':
+                    title = 'Módulo 2: Ejecución';
+                    html = renderExecutionModule();
+                    break;
+                case 'monitoreo':
+                    title = 'Módulo 3: Monitoreo y Alertas';
+                    html = renderMonitoringModule();
+                    break;
+                case 'catalogos':
+                    title = 'Módulo 4: Catálogos Institucionales';
+                    html = renderCatalogModule();
+                    break;
+                case 'admin_central':
+                    title = 'Módulo 5: Administración Central (Super Admin)';
+                    html = renderSuperAdminModule();
+                    break;
+                default:
+                    title = 'Módulo Desconocido';
+                    html = '<p class="text-red-500">Seleccione un módulo del menú lateral.</p>';
+            }
+
+            contentArea.innerHTML = `
+                <h1 class="text-3xl font-extrabold text-gray-900 mb-6">${title}</h1>
+                <div class="bg-white p-6 rounded-xl shadow-lg">${html}</div>
+            `;
+        }
+
+        // --- DASHBOARD ESPECÍFICO POR ROL ---
+
+        /** Genera la vista del Dashboard basada en el rol. */
+        function renderDashboard() {
+            const role = currentUser.role;
+
+            switch (role) {
+                case 'docente':
+                    return renderDocenteDashboard();
+                case 'coordinador':
+                    return renderCoordinadorDashboard();
+                case 'admin':
+                    return renderAdminDashboard();
+                case 'super_admin':
+                    return renderSuperAdminDashboard();
+                default:
+                    return `<p class="text-gray-600">Vista de resumen y alertas principales para el rol de **${currentUser.role.toUpperCase().replace('_', ' ')}** en la universidad **${currentUser.university}**.</p>`;
+            }
+        }
+
+        /** Dashboard para Docente */
+        function renderDocenteDashboard() {
+            const myPlans = SIMULATED_DATA.planning.filter(p => p.docenteId === currentUser.id);
+            const plansAprobados = myPlans.filter(p => p.status === 'aprobada').length;
+            const plansPendientes = myPlans.filter(p => p.status === 'pendiente').length;
+            const plansBorrador = myPlans.filter(p => p.status === 'borrador' || p.status === 'rechazada').length;
+            
+            const planEjecucion = SIMULATED_DATA.planning.find(p => p.docenteId === currentUser.id && p.status === 'aprobada');
+            let lastExecutionStatus = 'N/A';
+            let executionIcon = 'ℹ️';
+
+            if (planEjecucion) {
+                const records = SIMULATED_DATA.execution.filter(e => e.planningId === planEjecucion.id);
+                if (records.length > 0) {
+                    const lastRecord = records[records.length - 1];
+                    lastExecutionStatus = `Semana ${lastRecord.week} | Ejecutadas: ${lastRecord.executed}h | Desviación: ${lastRecord.deviation}h`;
+                    if (lastRecord.executed < 4 && lastRecord.deviation > 0) {
+                        executionIcon = '⚠️';
+                    } else {
+                        executionIcon = '✅';
                     }
+                } else {
+                    lastExecutionStatus = 'Aún no hay registros de ejecución.';
                 }
+            }
+
+            return `
+                <h2 class="text-2xl font-bold text-emerald-700 mb-6 border-b pb-2">Bienvenido, Docente ${currentUser.name}</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="metric-card border-l-4 border-emerald-500">
+                        <p class="text-gray-500 text-sm">Planes Aprobados</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${plansAprobados}</p>
+                        <p class="text-xs text-gray-600 mt-1">Vigentes para ejecución.</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-yellow-500">
+                        <p class="text-gray-500 text-sm">Planes Pendientes</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${plansPendientes}</p>
+                        <p class="text-xs text-gray-600 mt-1">Pendientes de aprobación del Coordinador.</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-red-500">
+                        <p class="text-gray-500 text-sm">Planes en Borrador</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${plansBorrador}</p>
+                        <p class="text-xs text-gray-600 mt-1">Requieren finalización/corrección.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-lg bg-gray-50 border border-gray-200 shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 flex items-center">
+                        ${executionIcon} Estado de Última Ejecución (2.1)
+                        <button onclick="navigate('ejecucion')" class="ml-4 text-sm text-blue-600 hover:text-blue-800">Ir a Ejecución</button>
+                    </h3>
+                    <p class="text-md text-gray-700 mb-2 font-mono">${lastExecutionStatus}</p>
+                    ${planEjecucion ? 
+                        `<p class="text-sm text-gray-500">Plan de referencia: **${planEjecucion.course}**.</p>`
+                        : '<p class="text-sm text-red-500">No hay planes aprobados para registrar ejecución. Empiece por el Módulo 1.</p>'}
+                    
+                    <p class="text-xs text-gray-400 mt-3">RN-062: Se genera alerta si no registra ejecución por 2 semanas consecutivas.</p>
+                </div>
+            `;
+        }
+
+        /** Dashboard para Coordinador */
+        function renderCoordinadorDashboard() {
+            const areaPlans = SIMULATED_DATA.planning.filter(p => {
+                const user = SIMULATED_DATA.users.find(u => u.id === p.docenteId);
+                return user && user.area === currentUser.area && p.university === currentUser.university;
             });
 
-            const activityBySegmentCtx = document.getElementById('activityBySegmentChart').getContext('2d');
-            new Chart(activityBySegmentCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Miembro Básico', 'Nivel 1', 'Nivel 2', 'Nivel 3'],
-                    datasets: [{
-                        label: 'Interacciones por Oferta (Promedio)',
-                        data: [15, 45, 75, 90],
-                        backgroundColor: koresColors.red,
-                        borderColor: koresColors.darkRed,
-                        borderWidth: 1,
-                        borderRadius: 5
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Interacciones'
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                             callbacks: {
-                                title: tooltipTitleCallback,
-                            }
-                        }
+            const pendingApprovals = areaPlans.filter(p => p.status === 'pendiente').length;
+            const approvedPlans = areaPlans.filter(p => p.status === 'aprobada').length;
+            
+            // Simulación de Cumplimiento General (RN-063)
+            const complianceData = areaPlans.filter(p => p.status === 'aprobada').map(p => {
+                const totalExecuted = SIMULATED_DATA.execution.filter(e => e.planningId === p.id).reduce((sum, r) => sum + r.executed, 0);
+                return p.hours > 0 ? (totalExecuted / p.hours) * 100 : 0;
+            });
+            const generalCompliance = (complianceData.reduce((sum, c) => sum + c, 0) / complianceData.length) || 0;
+            const complianceColor = generalCompliance < SIMULATED_DATA.catalogs.umbrales.minCompliance ? 'bg-red-500' : 'bg-emerald-500';
+
+            const highDeviationAlerts = areaPlans.filter(p => {
+                const records = SIMULATED_DATA.execution.filter(e => e.planningId === p.id);
+                const totalDeviation = records.reduce((sum, r) => sum + r.deviation, 0);
+                const deviationThreshold = p.hours * (SIMULATED_DATA.catalogs.umbrales.maxDeviation / 100);
+                return totalDeviation > deviationThreshold;
+            }).length;
+
+            return `
+                <h2 class="text-2xl font-bold text-blue-700 mb-6 border-b pb-2">Panel de Coordinación: Área de ${currentUser.area}</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="metric-card border-l-4 border-yellow-500">
+                        <p class="text-gray-500 text-sm">Planes por Aprobar (1.1)</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${pendingApprovals}</p>
+                        <p class="text-xs text-gray-600 mt-1">Acción Requerida: Revisar y aprobar/rechazar.</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-blue-500">
+                        <p class="text-gray-500 text-sm">Planes Aprobados en Ejecución</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${approvedPlans}</p>
+                        <p class="text-xs text-gray-600 mt-1">Total de cursos activos en su área.</p>
+                    </div>
+                    <div class="metric-card border-l-4 ${highDeviationAlerts > 0 ? 'border-red-500' : 'border-emerald-500'}">
+                        <p class="text-gray-500 text-sm">Alertas de Desviación (RN-061)</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${highDeviationAlerts}</p>
+                        <p class="text-xs text-gray-600 mt-1">Planes con desviación > ${SIMULATED_DATA.catalogs.umbrales.maxDeviation}%. Revisar Módulo 3.1.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-lg bg-gray-50 border border-gray-200 shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 flex items-center">
+                         📊 Cumplimiento General de Área (RN-063)
+                    </h3>
+                    <div class="flex items-center space-x-4">
+                        <p class="text-4xl font-extrabold text-gray-900">${generalCompliance.toFixed(1)}%</p>
+                        <div class="flex-grow">
+                            <div class="w-full bg-gray-200 rounded-full h-4">
+                                <div class="h-4 rounded-full ${complianceColor}" style="width: ${generalCompliance > 100 ? 100 : generalCompliance}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    ${generalCompliance < SIMULATED_DATA.catalogs.umbrales.minCompliance ?
+                        `<p class="text-md text-red-500 mt-2 font-bold">⚠️ ALERTA: El cumplimiento está por debajo del umbral mínimo de ${SIMULATED_DATA.catalogs.umbrales.minCompliance}%. (RN-063)</p>`
+                        : `<p class="text-md text-emerald-500 mt-2 font-bold">✅ Cumplimiento dentro del objetivo de ${SIMULATED_DATA.catalogs.umbrales.minCompliance}%.</p>`
                     }
+                </div>
+            `;
+        }
+
+        /** Dashboard para Administrador */
+        function renderAdminDashboard() {
+            const totalPlans = SIMULATED_DATA.centralAdmin.totalPlans;
+            const catalogItems = SIMULATED_DATA.catalogs.courses.length + SIMULATED_DATA.catalogs.models.length + SIMULATED_DATA.catalogs.resources.length;
+
+            return `
+                <h2 class="text-2xl font-bold text-orange-700 mb-6 border-b pb-2">Panel de Administración Institucional</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="metric-card border-l-4 border-orange-500">
+                        <p class="text-gray-500 text-sm">Total de Planes en el Sistema</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${totalPlans}</p>
+                        <p class="text-xs text-gray-600 mt-1">Histórico y vigentes.</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-indigo-500">
+                        <p class="text-gray-500 text-sm">Ítems de Catálogos (M4)</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${catalogItems}</p>
+                        <p class="text-xs text-gray-600 mt-1">Cursos, Modelos y Recursos configurados.</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-yellow-500">
+                        <p class="text-gray-500 text-sm">Umbral Máximo de Desviación (RN-061)</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${SIMULATED_DATA.catalogs.umbrales.maxDeviation}%</p>
+                        <p class="text-xs text-gray-600 mt-1">Parámetro crítico a nivel institucional.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-lg bg-gray-50 border border-gray-200 shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 flex items-center">
+                         ⚙️ Tareas Administrativas Clave
+                         <button onclick="navigate('catalogos')" class="ml-4 text-sm text-blue-600 hover:text-blue-800">Ir a Catálogos</button>
+                    </h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">●</span> Verificar la coherencia de los Modelos Evaluativos (RN-078: Mínimo 60% continuo).</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">●</span> Auditar la actualización de cursos al nuevo periodo (RN-088).</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">●</span> Confirmar la copia automática de Umbrales al nuevo periodo (RN-087).</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        /** Dashboard para Super Administrador */
+        function renderSuperAdminDashboard() {
+            const totalUniversities = SIMULATED_DATA.centralAdmin.universities.length;
+            const totalUsers = SIMULATED_DATA.users.length;
+            const globalCompliance = SIMULATED_DATA.centralAdmin.globalCompliance; // Dato simulado a nivel global
+
+            return `
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 border-b pb-2">Panel de Administración Global (Super Admin)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="metric-card border-l-4 border-purple-500">
+                        <p class="text-gray-500 text-sm">Universidades en el Sistema</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${totalUniversities}</p>
+                        <p class="text-xs text-gray-600 mt-1">Gestión centralizada (M5.1).</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-pink-500">
+                        <p class="text-gray-500 text-sm">Total de Usuarios (Docentes/Coord/Adm)</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${totalUsers}</p>
+                        <p class="text-xs text-gray-600 mt-1">Gestión de roles y accesos (M5.3).</p>
+                    </div>
+                    <div class="metric-card border-l-4 border-blue-500">
+                        <p class="text-gray-500 text-sm">Cumplimiento Global (Simulado)</p>
+                        <p class="text-3xl font-extrabold text-gray-900">${globalCompliance}%</p>
+                        <p class="text-xs text-gray-600 mt-1">Métrica agregada a nivel de todas las instituciones.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-lg bg-gray-50 border border-gray-200 shadow-inner">
+                    <h3 class="text-xl font-semibold mb-3 flex items-center">
+                         🏛️ Acciones Críticas de Administración (M5)
+                         <button onclick="navigate('admin_central')" class="ml-4 text-sm text-blue-600 hover:text-blue-800">Ir a Módulo 5</button>
+                    </h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-center"><span class="text-purple-500 mr-2">●</span> Revisar solicitudes de alta/baja de Universidades (RN-084: Conservación de datos).</li>
+                        <li class="flex items-center"><span class="text-purple-500 mr-2">●</span> Monitorear la integridad del historial de usuarios desactivados (RN-083).</li>
+                        <li class="flex items-center"><span class="text-purple-500 mr-2">●</span> Supervisar la migración global de Umbrales y Catálogos entre periodos (RN-087, RN-088).</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+
+        // --- MÓDULO 1: PLANIFICACIÓN (Docente: Carga/Edición; Coordinador: Aprobación) ---
+
+        /** Genera la vista del módulo de Planificación con pestañas/submódulos. */
+        function renderPlanningModule() {
+            const role = currentUser.role;
+            let tabs = [];
+            
+            if (role === 'docente') {
+                tabs = [
+                    { id: 'carga_edicion', name: '1.1 Carga y Edición' },
+                    { id: 'consulta', name: '1.2 Consulta' }
+                ];
+            } else if (role === 'coordinador') {
+                tabs = [
+                    { id: 'aprobacion', name: '1.1 Aprobación de Planes' },
+                    { id: 'consulta', name: '1.2 Consulta' }
+                ];
+            } else {
+                return `<p class="text-red-600">Acceso no autorizado al módulo de Planificación.</p>`;
+            }
+            
+            const tabButtons = tabs.map(tab => `
+                <button onclick="navigate('planificacion', '${tab.id}')"
+                    class="tab-button ${activeSubModule === tab.id ? 'active' : 'text-gray-500 hover:text-gray-700'}">
+                    ${tab.name}
+                </button>
+            `).join('');
+
+            let content = '';
+            if (currentDetailId) {
+                 content = renderPlanningDetail(SIMULATED_DATA.planning.find(p => p.id === currentDetailId));
+            } else {
+                switch (activeSubModule) {
+                    case 'carga_edicion':
+                        content = renderPlanningCargaEdicion();
+                        break;
+                    case 'aprobacion':
+                        content = renderPlanningAprobacion();
+                        break;
+                    case 'consulta':
+                        content = renderPlanningConsulta();
+                        break;
+                    default:
+                         content = renderPlanningCargaEdicion();
                 }
+            }
+
+            return `
+                <div class="border-b mb-6 flex">
+                    ${tabButtons}
+                </div>
+                <div>
+                    ${content}
+                </div>
+            `;
+        }
+
+        /** 1.1 Carga y Edición (Docente) */
+        function renderPlanningCargaEdicion() {
+            // Muestra el formulario para carga/edición
+            const plan = SIMULATED_DATA.planning.find(p => p.docenteId === currentUser.id && (p.status === 'borrador' || p.status === 'rechazada'));
+            
+            if (!plan) {
+                return `
+                    <p class="mb-4 text-gray-600">Docente: No tiene un plan en estado Borrador o Rechazado. <br> RN-078: Mínimo 60% de evaluación continua. RN-079: Proyectos Integradores en últimas 4 semanas.</p>
+                    <button onclick="startCreatePlanning()" class="px-5 py-2 bg-emerald-600 text-white rounded-lg shadow-md hover:bg-emerald-700 transition duration-150">
+                        ➕ Iniciar Nueva Planificación
+                    </button>
+                `;
+            }
+
+            // Formulario de edición
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-indigo-700">Editar Planificación en BORRADOR (${plan.course})</h3>
+                <p class="text-sm text-gray-500 mb-4">RN-078: El modelo evaluativo debe cumplir el 60% contínua. RN-079: Se debe adjuntar la evidencia del proyecto integrador.</p>
+                <form id="plan-form" onsubmit="event.preventDefault(); updatePlanning('${plan.id}');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium text-gray-700">Curso</label><select name="course" class="mt-1 block w-full p-2 border rounded-md" required>
+                                ${SIMULATED_DATA.catalogs.courses.map(c => `<option value="${c}" ${c === plan.course ? 'selected' : ''}>${c}</option>`).join('')}
+                        </select></div>
+                        <div><label class="block text-sm font-medium text-gray-700">Unidades Didácticas</label><input type="number" name="units" value="${plan.units}" class="mt-1 block w-full p-2 border rounded-md" required></div>
+                        <div><label class="block text-sm font-medium text-gray-700">Horas Totales</label><input type="number" name="hours" value="${plan.hours}" class="mt-1 block w-full p-2 border rounded-md" required></div>
+                        <div><label class="block text-sm font-medium text-gray-700">Modelo Evaluativo (RN-078)</label><select name="model" class="mt-1 block w-full p-2 border rounded-md" required>
+                                ${SIMULATED_DATA.catalogs.models.map(m => `<option value="${m}" ${m === plan.model ? 'selected' : ''}>${m}</option>`).join('')}
+                        </select></div>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold mt-6 mb-3 border-b">Recursos y Adjuntos (Acciones: Cargar/Adjuntar)</h4>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Recursos Tecnológicos</label>
+                            <input type="text" value="${plan.resources.join(', ')}" placeholder="Ej: IDE, Laboratorio Virtual" class="mt-1 block w-full p-2 border rounded-md">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Documentos Adjuntos (Syllabus, Proyecto - RN-079)</label>
+                            <div class="flex items-center space-x-2 p-2 bg-gray-50 rounded-md">
+                                <span class="text-sm italic">${plan.files.join(', ') || 'Ningún archivo adjunto.'}</span>
+                                <button type="button" onclick="showMessage('Simulación: Archivo adjunto cargado.', 'info')" class="text-xs bg-gray-200 px-3 py-1 rounded-full hover:bg-gray-300">Adjuntar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end space-x-3">
+                        <button type="submit" class="px-5 py-2 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 transition duration-150">
+                            💾 Guardar Cambios (Borrador)
+                        </button>
+                        <button type="button" onclick="submitForApproval('${plan.id}')" class="px-5 py-2 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition duration-150">
+                            ⬆️ Enviar a Aprobación
+                        </button>
+                    </div>
+                </form>
+            `;
+        }
+        
+        /** 1.1 Funciones de Planificación Docente */
+        function startCreatePlanning() {
+            const newId = 'p' + (SIMULATED_DATA.planning.length + 1);
+            const newPlanning = { id: newId, docenteId: currentUser.id, course: 'Nuevo Curso', period: '2025-2', status: 'borrador', units: 1, hours: 10, model: SIMULATED_DATA.catalogs.models[0], resources: [], files: [] };
+            SIMULATED_DATA.planning.push(newPlanning);
+            navigate('planificacion', 'carga_edicion');
+            showMessage('Nueva planificación creada en estado BORRADOR.', 'success');
+        }
+
+        function updatePlanning(planningId) {
+            const form = document.getElementById('plan-form');
+            if (!form) return;
+            const data = Object.fromEntries(new FormData(form).entries());
+            
+            const planningIndex = SIMULATED_DATA.planning.findIndex(p => p.id === planningId);
+            if (planningIndex !== -1) {
+                SIMULATED_DATA.planning[planningIndex] = {
+                    ...SIMULATED_DATA.planning[planningIndex],
+                    course: data.course,
+                    units: parseInt(data.units),
+                    hours: parseInt(data.hours),
+                    model: data.model,
+                };
+            }
+            navigate('planificacion', 'carga_edicion');
+            showMessage(`Planificación de ${data.course} actualizada como BORRADOR.`, 'success');
+        }
+
+        function submitForApproval(planningId) {
+            const planning = SIMULATED_DATA.planning.find(p => p.id === planningId);
+            if (planning) planning.status = 'pendiente';
+            navigate('planificacion', 'carga_edicion');
+            showMessage(`Planificación enviada a aprobación. Estado: PENDIENTE.`, 'info');
+        }
+
+        /** 1.1 Aprobación de Planes (Coordinador) */
+        function renderPlanningAprobacion() {
+            const plansToApprove = SIMULATED_DATA.planning.filter(p => p.status === 'pendiente');
+            
+            const listHtml = plansToApprove.map(p => {
+                const docente = SIMULATED_DATA.users.find(u => u.id === p.docenteId).name;
+                return `
+                    <tr class="border-b hover:bg-gray-50 transition duration-100">
+                        <td class="p-3 font-medium">${p.course}</td>
+                        <td class="p-3 text-sm">${docente}</td>
+                        <td class="p-3 text-right space-x-2">
+                            <button onclick="navigate('planificacion', 'aprobacion', '${p.id}')" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Revisar</button>
+                            <button onclick="approvePlanning('${p.id}')" class="text-emerald-600 hover:text-emerald-800 font-medium text-sm">Aprobar</button>
+                            <button onclick="rejectPlanning('${p.id}')" class="text-red-600 hover:text-red-800 font-medium text-sm">Rechazar</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-blue-700">Planes Pendientes de Aprobación</h3>
+                <div class="overflow-x-auto rounded-lg border">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Curso</th>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Docente</th>
+                                <th class="px-3 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            ${listHtml || '<tr><td colspan="3" class="p-4 text-center text-gray-500">No hay planes pendientes de aprobación.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        /** 1.1 Funciones de Planificación Coordinador */
+        function approvePlanning(planningId) {
+            const planning = SIMULATED_DATA.planning.find(p => p.id === planningId);
+            if (planning) planning.status = 'aprobada';
+            navigate('planificacion', 'aprobacion');
+            showMessage(`Planificación ${planning.course} APROBADA.`, 'success');
+        }
+
+        function rejectPlanning(planningId) {
+            const planning = SIMULATED_DATA.planning.find(p => p.id === planningId);
+            if (planning) planning.status = 'rechazada';
+            navigate('planificacion', 'aprobacion');
+            showMessage(`Planificación ${planning.course} RECHAZADA. Vuelve a Docente para edición.`, 'warning');
+        }
+
+        /** 1.2 Consulta (Todos) */
+        function renderPlanningConsulta() {
+            let plans = SIMULATED_DATA.planning;
+            if (currentUser.role === 'docente') {
+                plans = plans.filter(p => p.docenteId === currentUser.id);
+            }
+
+            const listHtml = plans.map(p => {
+                const docente = SIMULATED_DATA.users.find(u => u.id === p.docenteId).name;
+                const statusClass = p.status === 'aprobada' ? 'bg-emerald-100 text-emerald-700' :
+                                    p.status === 'pendiente' ? 'bg-yellow-100 text-yellow-700' :
+                                    'bg-gray-100 text-gray-700';
+
+                return `
+                    <tr class="border-b hover:bg-gray-50 transition duration-100">
+                        <td class="p-3 font-medium">${p.course}</td>
+                        <td class="p-3 text-sm hidden sm:table-cell">${docente}</td>
+                        <td class="p-3 text-center"><span class="px-3 py-1 text-xs font-semibold rounded-full ${statusClass}">${p.status.toUpperCase()}</span></td>
+                        <td class="p-3 text-right">
+                            <button onclick="navigate('planificacion', 'consulta', '${p.id}')" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Ver Detalle</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">1.2 Consulta de Planificaciones (Histórico y Vigente)</h3>
+                <p class="text-sm text-gray-500 mb-4">RN-081: Los datos de planificación y ejecución se conservan por 5 años académicos.</p>
+                <div class="overflow-x-auto rounded-lg border">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Curso</th>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider hidden sm:table-cell">Docente</th>
+                                <th class="px-3 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Estado</th>
+                                <th class="px-3 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            ${listHtml || '<tr><td colspan="4" class="p-4 text-center text-gray-500">No hay planificaciones para mostrar.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        /** Renderiza el detalle de una planificación (Usado por 1.1, 1.2) */
+        function renderPlanningDetail(plan) {
+             const docente = SIMULATED_DATA.users.find(u => u.id === plan.docenteId).name;
+             
+             return `
+                 <h2 class="text-2xl font-bold mb-4">${plan.course} <span class="text-sm font-normal text-gray-500">(${plan.period})</span></h2>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-sm">
+                    <p class="p-3 bg-gray-50 rounded-lg"><strong>Docente:</strong> ${docente}</p>
+                    <p class="p-3 bg-gray-50 rounded-lg"><strong>Estado:</strong> <span class="font-bold text-lg">${plan.status.toUpperCase()}</span></p>
+                    <p class="p-3 bg-gray-50 rounded-lg"><strong>Modelo Evaluativo (RN-078):</strong> ${plan.model}</p>
+                 </div>
+                 
+                 <h3 class="text-xl font-semibold mt-6 mb-3 border-b pb-1">Recursos y Documentos</h3>
+                 <p><strong>Unidades:</strong> ${plan.units} | <strong>Horas:</strong> ${plan.hours}</p>
+                 <p><strong>Recursos:</strong> ${plan.resources.join(', ')}</p>
+                 <p><strong>Archivos Adjuntos (RN-079):</strong> ${plan.files.join(', ') || 'Ninguno'}</p>
+                 <p class="text-xs text-gray-500 mt-2">RN-085: Una planificación Aprobada puede ser replicada al siguiente periodo.</p>
+                 
+                 <div class="mt-8 pt-4 border-t flex justify-between items-center">
+                    <button onclick="navigate('planificacion')" class="px-5 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition duration-150">
+                        ← Volver
+                    </button>
+                    ${plan.status === 'aprobada' ? 
+                        `<button onclick="showMessage('Simulación: Planificación replicada para 2025-2 (RN-085).', 'info')" class="px-5 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">
+                           🔄 Replicar al Siguiente Periodo
+                        </button>` : ''}
+                 </div>
+             `;
+        }
+
+        // --- MÓDULO 2: EJECUCIÓN (Docente: Registro, Evidencias, Reflexión) ---
+
+        /** Genera la vista del módulo de Ejecución. */
+        function renderExecutionModule() {
+            if (currentUser.role !== 'docente') {
+                return `<p class="text-red-600">Acceso no autorizado. Solo docentes registran la ejecución.</p>`;
+            }
+
+            const approvedPlans = SIMULATED_DATA.planning.filter(p => p.docenteId === currentUser.id && p.status === 'aprobada');
+            
+            const listHtml = approvedPlans.map(p => {
+                const records = SIMULATED_DATA.execution.filter(e => e.planningId === p.id);
+                const totalExecuted = records.reduce((sum, r) => sum + r.executed, 0);
+                const totalDeviation = records.reduce((sum, r) => sum + r.deviation, 0);
+                const progressPercent = ((totalExecuted / p.hours) * 100).toFixed(0);
+                const lastWeek = records.length > 0 ? records[records.length - 1].week : 0;
+
+                // Alerta visual de desviación alta (RN-061: Desviación > Umbral)
+                const deviationThreshold = p.hours * (SIMULATED_DATA.catalogs.umbrales.maxDeviation / 100);
+                const deviationColor = totalDeviation > deviationThreshold ? 'bg-red-500' : 'bg-gray-500';
+                
+                return `
+                    <div class="p-4 border rounded-lg shadow-sm mb-4 bg-emerald-50">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-lg font-bold text-gray-800">${p.course}</h3>
+                            <button onclick="showExecutionForm('${p.id}')" class="px-4 py-1 bg-emerald-600 text-white rounded-lg text-sm hover:bg-emerald-700">
+                                ✍️ Registrar Ejecución (Semana ${lastWeek + 1})
+                            </button>
+                        </div>
+                        
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+                            <div class="h-2.5 rounded-full ${progressPercent < 30 ? 'bg-red-500' : 'bg-emerald-500'}" style="width: ${progressPercent > 100 ? 100 : progressPercent}%;"></div>
+                        </div>
+                        <p class="text-sm text-gray-600">Avance: ${totalExecuted} de ${p.hours} horas (${progressPercent}%) | Desviación Acumulada: <span class="font-bold text-sm text-red-700">${totalDeviation}h</span></p>
+
+                        <div class="mt-3 p-3 bg-white rounded-lg border border-gray-200">
+                            <p class="font-semibold mb-1 text-sm">Reflexión (2.3) y Evidencias (2.2) (RN-080):</p>
+                            ${records.length > 0 ? 
+                                `<p class="text-xs text-gray-700">Semana ${lastWeek}: ${records[records.length - 1].reflection}</p>
+                                 <p class="text-xs text-blue-500">Evidencias: ${records[records.length - 1].evidence.join(', ') || 'Ninguna'}</p>`
+                                : '<p class="text-sm italic text-gray-500">Aún no hay registros de ejecución.</p>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-emerald-700">2.1 Registro de Ejecución</h3>
+                <p class="text-gray-600 mb-6">Registre las horas ejecutadas, la desviación (RN-061), las evidencias (2.2, RN-080) y la reflexión (2.3).</p>
+                <div class="space-y-4">
+                    ${listHtml || '<p class="text-center text-gray-500">No hay planes aprobados para registrar ejecución.</p>'}
+                </div>
+                
+                <!-- Modal/Formulario de Ejecución -->
+                <div id="execution-form-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden items-center justify-center z-50 p-4">
+                    <div class="bg-white p-6 rounded-xl shadow-2xl w-full max-w-md">
+                        <h3 class="text-xl font-bold mb-4">Registro Semanal (2.1, 2.2, 2.3)</h3>
+                        <form onsubmit="event.preventDefault(); registerExecution();">
+                            <input type="hidden" id="exec-planning-id">
+                            <div class="space-y-4">
+                                <div><label class="block text-sm font-medium text-gray-700">Horas Ejecutadas</label><input type="number" id="exec-executed" min="0" required class="mt-1 block w-full p-2 border rounded-md"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Desviación (Horas no ejecutadas) (RN-061)</label><input type="number" id="exec-deviation" min="0" value="0" required class="mt-1 block w-full p-2 border rounded-md"></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Reflexión Docente (2.3)</label><textarea id="exec-reflection" rows="3" class="mt-1 block w-full p-2 border rounded-md" placeholder="Factores que afectaron, planes de ajuste (RN-086)..."></textarea></div>
+                                <div><label class="block text-sm font-medium text-gray-700">Adjuntar Evidencia (2.2 - RN-080 Simulado)</label><input type="text" id="exec-evidence" placeholder="Nombre del archivo (ej: Tarea_S1.pdf). RN-082: Las evidencias se archivan automáticamente." class="mt-1 block w-full p-2 border rounded-md"></div>
+                            </div>
+                            <div class="mt-6 flex justify-end space-x-3">
+                                <button type="button" onclick="document.getElementById('execution-form-modal').classList.add('hidden')" class="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400">Cancelar</button>
+                                <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700">Guardar Registro</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showExecutionForm(planningId) {
+            document.getElementById('exec-planning-id').value = planningId;
+            document.getElementById('exec-executed').value = '';
+            document.getElementById('exec-deviation').value = '0';
+            document.getElementById('exec-reflection').value = '';
+            document.getElementById('exec-evidence').value = '';
+            document.getElementById('execution-form-modal').classList.remove('hidden');
+        }
+
+        function registerExecution() {
+            const planningId = document.getElementById('exec-planning-id').value;
+            const executed = parseInt(document.getElementById('exec-executed').value);
+            const deviation = parseInt(document.getElementById('exec-deviation').value);
+            const reflection = document.getElementById('exec-reflection').value;
+            const evidenceName = document.getElementById('exec-evidence').value;
+            
+            const records = SIMULATED_DATA.execution.filter(e => e.planningId === planningId);
+            const newWeek = records.length + 1;
+            
+            SIMULATED_DATA.execution.push({
+                id: 'e' + (SIMULATED_DATA.execution.length + 1),
+                planningId: planningId,
+                week: newWeek,
+                executed: executed,
+                deviation: deviation,
+                reflection: reflection,
+                evidence: evidenceName ? [evidenceName] : []
             });
 
-            const monthlyRegistrationsCtx = document.getElementById('monthlyRegistrationsChart').getContext('2d');
-            new Chart(monthlyRegistrationsCtx, {
-                type: 'line',
-                data: {
-                    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
-                    datasets: [{
-                        label: 'Nuevos Registros',
-                        data: [150, 180, 170, 200, 190, 220],
-                        borderColor: koresColors.red,
-                        backgroundColor: koresColors.extraLightRed,
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Cantidad de Registros'
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                             callbacks: {
-                                title: tooltipTitleCallback,
-                            }
-                        }
-                    }
+            document.getElementById('execution-form-modal').classList.add('hidden');
+            renderContent();
+            
+            // Simulación RN-061: Desviación > Umbral (ej. 10% de horas totales del plan)
+            const plan = SIMULATED_DATA.planning.find(p => p.id === planningId);
+            const totalDeviation = SIMULATED_DATA.execution.filter(e => e.planningId === planningId).reduce((sum, r) => sum + r.deviation, 0);
+            if (totalDeviation > (plan.hours * (SIMULATED_DATA.catalogs.umbrales.maxDeviation / 100))) {
+                showMessage(`Registro guardado. ALERTA RN-061: Desviación acumulada excede el ${SIMULATED_DATA.catalogs.umbrales.maxDeviation}% del total.`, 'warning');
+            } else {
+                showMessage(`Ejecución registrada exitosamente para la Semana ${newWeek}.`, 'success');
+            }
+        }
+
+        // --- MÓDULO 3: MONITOREO (Todos: Cumplimiento/Desviación, Metodologías, Recursos) ---
+
+        /** Genera la vista del módulo de Monitoreo con pestañas/submódulos. */
+        function renderMonitoringModule() {
+            const tabs = [
+                { id: 'cumplimiento_desviacion', name: '3.1 Cumplimiento y Desviación (RN-061, RN-062, RN-063)' },
+                { id: 'metodologias', name: '3.2 Aplicación de Metodologías (RN-079)' },
+                { id: 'recursos', name: '3.3 Uso de Recursos' }
+            ];
+
+            const tabButtons = tabs.map(tab => `
+                <button onclick="navigate('monitoreo', '${tab.id}')"
+                    class="tab-button ${activeSubModule === tab.id ? 'active' : 'text-gray-500 hover:text-gray-700'}">
+                    ${tab.name}
+                </button>
+            `).join('');
+
+            let content = '';
+            switch (activeSubModule) {
+                case 'cumplimiento_desviacion':
+                    content = renderMonitoringCumplimiento();
+                    break;
+                case 'metodologias':
+                    content = renderMonitoringMetodologias();
+                    break;
+                case 'recursos':
+                    content = renderMonitoringRecursos();
+                    break;
+                default:
+                    content = renderMonitoringCumplimiento();
+            }
+
+            return `
+                <div class="border-b mb-6 flex overflow-x-auto">
+                    ${tabButtons}
+                </div>
+                <div>
+                    ${content}
+                </div>
+            `;
+        }
+        
+        /** 3.1 Cumplimiento y Desviación (RN-061, RN-062, RN-063) */
+        function renderMonitoringCumplimiento() {
+            const allPlanning = SIMULATED_DATA.planning.filter(p => p.status === 'aprobada');
+            const umbrales = SIMULATED_DATA.catalogs.umbrales;
+
+            const monitoringData = allPlanning.map(p => {
+                const records = SIMULATED_DATA.execution.filter(e => e.planningId === p.id);
+                const totalExecuted = records.reduce((sum, r) => sum + r.executed, 0);
+                const totalDeviation = records.reduce((sum, r) => sum + r.deviation, 0);
+                const progress = p.hours > 0 ? (totalExecuted / p.hours) * 100 : 0;
+                const totalWeeks = records.length;
+                
+                let alerts = [];
+                // Alerta RN-061: Desviación > Umbral
+                const deviationThreshold = p.hours * umbrales.maxDeviation / 100;
+                if (totalDeviation > deviationThreshold) {
+                     alerts.push({ code: 'RN-061', message: `Desviación acumulada (${totalDeviation}h) excede el ${umbrales.maxDeviation}% del total.` });
                 }
+                // Alerta RN-062: Sin registro por 2 semanas consecutivas
+                if (totalWeeks >= 2 && records.slice(-2).every(r => r.executed === 0)) {
+                    alerts.push({ code: 'RN-062', message: 'Sin registro de ejecución por 2 semanas.' });
+                }
+
+                return { ...p, docente: SIMULATED_DATA.users.find(u => u.id === p.docenteId).name, progress, alerts, totalDeviation };
             });
 
-            const retentionByLevelCtx = document.getElementById('retentionByLevelChart').getContext('2d');
-            new Chart(retentionByLevelCtx, {
-                type: 'bar',
-                data: {
-                    labels: [
-                        processLabel('Miembro Básico'),
-                        processLabel('Nivel 1'),
-                        processLabel('Nivel 2'),
-                        processLabel('Nivel 3')
-                    ],
-                    datasets: [{
-                        label: 'Tasa de Retención (%)',
-                        data: [60, 75, 85, 95],
-                        backgroundColor: [
-                            koresColors.extraLightRed,
-                            koresColors.lightRed,
-                            koresColors.red,
-                            koresColors.darkRed
-                        ],
-                        borderColor: koresColors.darkRed,
-                        borderWidth: 1,
-                        borderRadius: 5
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 100,
-                            title: {
-                                display: true,
-                                text: 'Tasa de Retención (%)'
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                             callbacks: {
-                                title: tooltipTitleCallback,
-                            }
-                        }
-                    }
-                }
-            });
-        });
+            // Alerta RN-063 (Solo visible para Coordinador/Admin/SA)
+            let generalCompliance = (monitoringData.reduce((sum, d) => sum + d.progress, 0) / monitoringData.length) || 0;
+            let rn063Alert = '';
+            if (currentUser.role !== 'docente' && generalCompliance < umbrales.minCompliance) {
+                 rn063Alert = `<div class="p-4 rounded-lg bg-red-100 border border-red-300 mb-6">
+                    <p class="font-bold text-red-700">ALERTA RN-063: Cumplimiento General de Área (${generalCompliance.toFixed(1)}%) es inferior al umbral mínimo (${umbrales.minCompliance}%). Notificación enviada a Coordinador.</p>
+                 </div>`;
+            }
+
+            const listHtml = monitoringData.map(d => `
+                <tr class="border-b hover:bg-gray-50 transition duration-100">
+                    <td class="p-3">${d.course}</td>
+                    <td class="p-3 text-sm hidden sm:table-cell">${d.docente}</td>
+                    <td class="p-3 text-right">${d.progress.toFixed(1)}%</td>
+                    <td class="p-3 text-right">${d.totalDeviation}h</td>
+                    <td class="p-3 text-center">
+                        ${d.alerts.length > 0 ? `<span class="text-xs font-semibold text-red-700 bg-red-100 px-3 py-1 rounded-full">ALERTA (${d.alerts.map(a => a.code).join(', ')})</span>` : 'Normal'}
+                    </td>
+                </tr>
+            `).join('');
+
+            return `
+                <p class="text-gray-600 mb-4">Métricas de cumplimiento y detección de desviaciones graves. Umbral de Desviación RN-061: ${umbrales.maxDeviation}%.</p>
+                ${rn063Alert}
+                
+                <h4 class="text-lg font-semibold mb-3">Reporte por Planificación</h4>
+                <div class="overflow-x-auto rounded-lg border">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Curso</th>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider hidden sm:table-cell">Docente</th>
+                                <th class="px-3 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Avance (%)</th>
+                                <th class="px-3 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Desviación (h)</th>
+                                <th class="px-3 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Estado de Alerta</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            ${listHtml || '<tr><td colspan="5" class="p-4 text-center text-gray-500">No hay datos de monitoreo disponibles.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        /** 3.2 Aplicación de Metodologías (RN-079) */
+        function renderMonitoringMetodologias() {
+            // Simulamos datos de aplicación de metodologías activas basado en el modelo evaluativo
+            const data = SIMULATED_DATA.planning.filter(p => p.status === 'aprobada').map(p => ({
+                course: p.course,
+                docente: SIMULATED_DATA.users.find(u => u.id === p.docenteId).name,
+                model: p.model,
+                active: p.model.includes('Proyectos Integradores') ? 'Sí' : 'No', // Simulación RN-079
+                evidence: p.files.length > 0 ? 'Adjunta' : 'Faltante' // Simulación RN-080
+            }));
+
+            const listHtml = data.map(d => `
+                <tr class="border-b hover:bg-gray-50 transition duration-100">
+                    <td class="p-3">${d.course}</td>
+                    <td class="p-3 text-sm">${d.docente}</td>
+                    <td class="p-3">${d.model}</td>
+                    <td class="p-3 text-center">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full ${d.active === 'Sí' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${d.active}</span>
+                    </td>
+                    <td class="p-3 text-center">
+                         <span class="px-3 py-1 text-xs font-semibold rounded-full ${d.evidence === 'Adjunta' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'}">${d.evidence}</span>
+                    </td>
+                </tr>
+            `).join('');
+
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-blue-700">3.2 Aplicación de Metodologías (RN-079 y RN-080)</h3>
+                <p class="text-gray-600 mb-6">Seguimiento de la aplicación de Proyectos Integradores (RN-079) y evidencias de aplicación práctica (RN-080).</p>
+                
+                 <div class="overflow-x-auto rounded-lg border">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Curso</th>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Docente</th>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Modelo Evaluativo</th>
+                                <th class="px-3 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Usa PI (RN-079)</th>
+                                <th class="px-3 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Evidencia Práctica (RN-080)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            ${listHtml || '<tr><td colspan="5" class="p-4 text-center text-gray-500">No hay datos de metodologías.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        /** 3.3 Uso de Recursos */
+        function renderMonitoringRecursos() {
+            // Recopila todos los recursos planificados en los planes aprobados
+            const allResources = SIMULATED_DATA.planning
+                .filter(p => p.status === 'aprobada')
+                .flatMap(p => p.resources)
+                .reduce((acc, resource) => {
+                    acc[resource] = (acc[resource] || 0) + 1;
+                    return acc;
+                }, {});
+
+            const resourceList = Object.entries(allResources).map(([name, count]) => ({ name, count }));
+
+            const listHtml = resourceList.map(r => `
+                <tr class="border-b hover:bg-gray-50 transition duration-100">
+                    <td class="p-3 font-medium">${r.name}</td>
+                    <td class="p-3 text-right">${r.count} planes</td>
+                    <td class="p-3 text-center">
+                        <div class="w-full bg-blue-100 rounded-full h-2.5">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${r.count * 10}%"></div>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-blue-700">3.3 Uso de Recursos Tecnológicos</h3>
+                <p class="text-gray-600 mb-6">Reporte de los recursos tecnológicos planificados por los docentes.</p>
+                
+                 <div class="overflow-x-auto rounded-lg border">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Recurso</th>
+                                <th class="px-3 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Usado en Planes</th>
+                                <th class="px-3 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Popularidad (Simulada)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            ${listHtml || '<tr><td colspan="3" class="p-4 text-center text-gray-500">No hay datos de recursos.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+
+        // --- MÓDULO 4: CATÁLOGOS (Admin/Super Admin) ---
+
+        /** Genera la vista del módulo de Catálogos (Admin). */
+        function renderCatalogModule() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'super_admin') {
+                return `<p class="text-red-600">Acceso denegado. Solo el Administrador o Super Administrador puede gestionar los catálogos.</p>`;
+            }
+
+            const tabs = [
+                { id: 'cursos_modelos', name: '4.1 Cursos y Modelos Evaluativos (RN-078)' },
+                { id: 'recursos_umbrales', name: '4.2 Recursos y Umbrales (RN-063, RN-061, RN-087)' }
+            ];
+
+            const tabButtons = tabs.map(tab => `
+                <button onclick="navigate('catalogos', '${tab.id}')"
+                    class="tab-button ${activeSubModule === tab.id ? 'active' : 'text-gray-500 hover:text-gray-700'}">
+                    ${tab.name}
+                </button>
+            `).join('');
+
+            let content = '';
+            switch (activeSubModule) {
+                case 'cursos_modelos':
+                    content = renderCatalogCursosModelos();
+                    break;
+                case 'recursos_umbrales':
+                    content = renderCatalogRecursosUmbrales();
+                    break;
+                default:
+                    content = renderCatalogCursosModelos();
+            }
+
+
+            return `
+                <div class="border-b mb-6 flex overflow-x-auto">
+                    ${tabButtons}
+                </div>
+                <div>
+                    ${content}
+                </div>
+            `;
+        }
+        
+        /** 4.1 Cursos y Modelos Evaluativos */
+        function renderCatalogCursosModelos() {
+            const courses = SIMULATED_DATA.catalogs.courses;
+            const models = SIMULATED_DATA.catalogs.models;
+
+            const coursesHtml = courses.map((c, index) => `
+                <li class="flex justify-between items-center p-2 border-b">
+                    <span class="text-gray-700">${c}</span>
+                    <button onclick="deleteCatalogItem('courses', ${index})" class="text-red-500 hover:text-red-700 text-sm">Eliminar</button>
+                </li>
+            `).join('');
+
+            const modelsHtml = models.map((m, index) => `
+                <li class="flex justify-between items-center p-2 border-b">
+                    <span class="text-gray-700">${m}</span>
+                    <button onclick="deleteCatalogItem('models', ${index})" class="text-red-500 hover:text-red-700 text-sm">Eliminar</button>
+                </li>
+            `).join('');
+
+
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-orange-700">Catálogos de Cursos y Modelos</h3>
+                <p class="text-sm text-gray-500 mb-4">RN-078: Los modelos deben garantizar un mínimo de 60% de evaluación continua.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Catálogo de Cursos -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">📚 Catálogo de Cursos (RN-088)</h4>
+                        <p class="text-xs text-gray-500 mb-2">RN-088: Los cursos con mismo código se actualizan automáticamente al nuevo periodo.</p>
+                        <ul class="bg-gray-50 rounded-lg border p-2 space-y-1">
+                            ${coursesHtml || '<li class="text-center text-gray-500 p-2">No hay cursos cargados.</li>'}
+                        </ul>
+                        <form onsubmit="event.preventDefault(); addCatalogItem('courses', document.getElementById('new-course').value); document.getElementById('new-course').value='';">
+                            <input type="text" id="new-course" placeholder="Nombre del nuevo curso" required class="mt-3 block w-full p-2 border rounded-md shadow-sm">
+                            <button type="submit" class="mt-2 w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700">Cargar Curso</button>
+                        </form>
+                    </div>
+
+                    <!-- Catálogo de Modelos Evaluativos -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">⚖️ Catálogo de Modelos Evaluativos (RN-078)</h4>
+                        <ul class="bg-gray-50 rounded-lg border p-2 space-y-1">
+                            ${modelsHtml || '<li class="text-center text-gray-500 p-2">No hay modelos cargados.</li>'}
+                        </ul>
+                        <form onsubmit="event.preventDefault(); addCatalogItem('models', document.getElementById('new-model').value); document.getElementById('new-model').value='';">
+                            <input type="text" id="new-model" placeholder="Nuevo modelo (ej: 60% Contínua)" required class="mt-3 block w-full p-2 border rounded-md shadow-sm">
+                            <button type="submit" class="mt-2 w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700">Cargar Modelo</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        /** 4.2 Recursos y Umbrales */
+        function renderCatalogRecursosUmbrales() {
+            const resources = SIMULATED_DATA.catalogs.resources;
+            const umbrales = SIMULATED_DATA.catalogs.umbrales;
+
+            const resourcesHtml = resources.map((r, index) => `
+                <li class="flex justify-between items-center p-2 border-b">
+                    <span class="text-gray-700">${r}</span>
+                    <button onclick="deleteCatalogItem('resources', ${index})" class="text-red-500 hover:text-red-700 text-sm">Eliminar</button>
+                </li>
+            `).join('');
+
+            return `
+                <h3 class="text-xl font-semibold mb-4 text-orange-700">Recursos y Parámetros del Sistema</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Catálogo de Recursos -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">💻 Catálogo de Recursos Tecnológicos</h4>
+                        <ul class="bg-gray-50 rounded-lg border p-2 space-y-1">
+                            ${resourcesHtml || '<li class="text-center text-gray-500 p-2">No hay recursos cargados.</li>'}
+                        </ul>
+                        <form onsubmit="event.preventDefault(); addCatalogItem('resources', document.getElementById('new-resource').value); document.getElementById('new-resource').value='';">
+                            <input type="text" id="new-resource" placeholder="Nuevo recurso (ej: Laboratorio VR)" required class="mt-3 block w-full p-2 border rounded-md shadow-sm">
+                            <button type="submit" class="mt-2 w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700">Cargar Recurso</button>
+                        </form>
+                    </div>
+
+                    <!-- Umbrales de Cumplimiento -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">📊 Umbrales Críticos (RN-063, RN-061, RN-087)</h4>
+                        <p class="text-xs text-gray-500 mb-4">RN-087: Los umbrales se copian automáticamente al nuevo periodo.</p>
+                        <form onsubmit="event.preventDefault(); updateUmbrales();">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="minCompliance" class="block text-sm font-medium text-gray-700">Cumplimiento Mínimo Área (RN-063) (%)</label>
+                                    <input type="number" id="minCompliance" value="${umbrales.minCompliance}" min="0" max="100" class="mt-1 block w-full p-2 border rounded-md shadow-sm" required>
+                                </div>
+                                <div>
+                                    <label for="maxDeviation" class="block text-sm font-medium text-gray-700">Desviación Máxima Aceptable (RN-061) (%)</label>
+                                    <input type="number" id="maxDeviation" value="${umbrales.maxDeviation}" min="1" max="100" class="mt-1 block w-full p-2 border rounded-md shadow-sm" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Actualizar Umbrales</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /** Funciones de Catálogos (Admin/SA) */
+        function addCatalogItem(catalogName, item) {
+            if (SIMULATED_DATA.catalogs[catalogName]) {
+                SIMULATED_DATA.catalogs[catalogName].push(item);
+                navigate('catalogos', activeSubModule);
+                showMessage(`${item} agregado al catálogo de ${catalogName}.`, 'success');
+            }
+        }
+
+        function deleteCatalogItem(catalogName, index) {
+            if (SIMULATED_DATA.catalogs[catalogName] && index >= 0) {
+                const item = SIMULATED_DATA.catalogs[catalogName].splice(index, 1);
+                navigate('catalogos', activeSubModule);
+                showMessage(`${item} eliminado del catálogo de ${catalogName}.`, 'success');
+            }
+        }
+
+        function updateUmbrales() {
+            const minCompliance = parseInt(document.getElementById('minCompliance').value);
+            const maxDeviation = parseInt(document.getElementById('maxDeviation').value);
+
+            SIMULATED_DATA.catalogs.umbrales.minCompliance = minCompliance;
+            SIMULATED_DATA.catalogs.umbrales.maxDeviation = maxDeviation;
+            navigate('catalogos', 'recursos_umbrales');
+            showMessage('Umbrales del sistema actualizados correctamente.', 'success');
+        }
+
+        // --- MÓDULO 5: ADMINISTRACIÓN CENTRAL (Super Admin) ---
+
+        function renderSuperAdminModule() {
+             if (currentUser.role !== 'super_admin') {
+                return `<p class="text-red-600">Acceso denegado. Este módulo es solo para Super Administradores.</p>`;
+            }
+
+            const tabs = [
+                { id: 'universidades', name: '5.1 Gestión de Universidades (RN-084)' },
+                { id: 'areas', name: '5.2 Gestión de Áreas' },
+                { id: 'usuarios', name: '5.3 Gestión de Usuarios (RN-083)' }
+            ];
+
+            const tabButtons = tabs.map(tab => `
+                <button onclick="navigate('admin_central', '${tab.id}')"
+                    class="tab-button ${activeSubModule === tab.id ? 'active' : 'text-gray-500 hover:text-gray-700'}">
+                    ${tab.name}
+                </button>
+            `).join('');
+
+            let content = '';
+            switch (activeSubModule) {
+                case 'universidades':
+                    content = renderAdminUniversidades();
+                    break;
+                case 'areas':
+                    content = renderAdminAreas();
+                    break;
+                case 'usuarios':
+                    content = renderAdminUsuarios();
+                    break;
+                default:
+                    content = renderAdminUniversidades();
+            }
+
+            return `
+                <div class="border-b mb-6 flex overflow-x-auto">
+                    ${tabButtons}
+                </div>
+                <div>
+                    ${content}
+                </div>
+            `;
+
+        }
+
+        function renderAdminUniversidades() {
+            const universities = SIMULATED_DATA.centralAdmin.universities;
+            const listHtml = universities.map(u => `
+                <li class="flex justify-between items-center p-3 border-b hover:bg-gray-50">
+                    <span class="text-gray-700 font-medium">${u}</span>
+                    <button onclick="showMessage('Simulación: La universidad ha sido desactivada y sus datos se conservarán por 2 años (RN-084).', 'warning')" class="text-red-500 hover:text-red-700 text-sm">Desactivar (RN-084)</button>
+                </li>
+            `).join('');
+
+             return `
+                <h3 class="text-xl font-semibold mb-4 text-purple-700">5.1 Gestión de Universidades</h3>
+                <p class="text-sm text-gray-500 mb-4">RN-084: Las universidades desactivadas conservan sus datos por 2 años.</p>
+                <div class="bg-gray-50 rounded-lg border p-2 space-y-1">
+                    ${listHtml}
+                </div>
+                <form onsubmit="event.preventDefault(); SIMULATED_DATA.centralAdmin.universities.push(document.getElementById('new-uni').value); navigate('admin_central', 'universidades'); showMessage('Universidad agregada.', 'success'); document.getElementById('new-uni').value='';">
+                    <input type="text" id="new-uni" placeholder="Nueva Universidad" required class="mt-3 block w-full p-2 border rounded-md shadow-sm">
+                    <button type="submit" class="mt-2 w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">Agregar Universidad</button>
+                </form>
+             `;
+        }
+
+        function renderAdminAreas() {
+             const areas = SIMULATED_DATA.centralAdmin.areas;
+            const listHtml = areas.map(a => `
+                <li class="flex justify-between items-center p-3 border-b hover:bg-gray-50">
+                    <span class="text-gray-700 font-medium">${a}</span>
+                </li>
+            `).join('');
+
+             return `
+                <h3 class="text-xl font-semibold mb-4 text-purple-700">5.2 Gestión de Áreas/Facultades</h3>
+                <div class="bg-gray-50 rounded-lg border p-2 space-y-1">
+                    ${listHtml}
+                </div>
+                <form onsubmit="event.preventDefault(); SIMULATED_DATA.centralAdmin.areas.push(document.getElementById('new-area').value); navigate('admin_central', 'areas'); showMessage('Área agregada.', 'success'); document.getElementById('new-area').value='';">
+                    <input type="text" id="new-area" placeholder="Nueva Área/Facultad" required class="mt-3 block w-full p-2 border rounded-md shadow-sm">
+                    <button type="submit" class="mt-2 w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">Agregar Área</button>
+                </form>
+             `;
+        }
+
+        function renderAdminUsuarios() {
+            const users = SIMULATED_DATA.users;
+            const listHtml = users.map(u => `
+                <li class="flex justify-between items-center p-3 border-b hover:bg-gray-50">
+                    <div>
+                        <span class="text-gray-800 font-medium">${u.name}</span>
+                        <p class="text-xs text-gray-500">${u.role.toUpperCase().replace('_', ' ')} en ${u.area}, ${u.university}</p>
+                    </div>
+                    <button onclick="showMessage('Simulación: El usuario fue desactivado, su historial se mantiene (RN-083).', 'warning')" class="text-red-500 hover:text-red-700 text-sm">Desactivar (RN-083)</button>
+                </li>
+            `).join('');
+
+             return `
+                <h3 class="text-xl font-semibold mb-4 text-purple-700">5.3 Gestión de Usuarios</h3>
+                <p class="text-sm text-gray-500 mb-4">RN-083: Los usuarios desactivados mantienen su historial de actividades.</p>
+                <div class="bg-gray-50 rounded-lg border p-2 space-y-1">
+                    ${listHtml}
+                </div>
+             `;
+        }
+
+
+        // --- FUNCIONES DE UTILIDAD (Mensajes/Notificaciones) ---
+
+        /** Muestra una notificación temporal. */
+        function showMessage(message, type = 'info') {
+            let bgColor = 'bg-blue-500';
+            let icon = 'ℹ️';
+            if (type === 'success') {
+                bgColor = 'bg-emerald-500';
+                icon = '✅';
+            } else if (type === 'error') {
+                bgColor = 'bg-red-500';
+                icon = '❌';
+            } else if (type === 'warning') {
+                bgColor = 'bg-yellow-500';
+                icon = '⚠️';
+            }
+
+            const messageBox = document.createElement('div');
+            messageBox.innerHTML = `${icon} ${message}`;
+            messageBox.className = `fixed bottom-4 right-4 z-50 p-4 rounded-xl shadow-xl text-white font-semibold transition-opacity duration-300 ${bgColor}`;
+
+            document.body.appendChild(messageBox);
+
+            // Eliminar el mensaje después de 3 segundos
+            setTimeout(() => {
+                messageBox.classList.add('opacity-0');
+                messageBox.addEventListener('transitionend', () => messageBox.remove());
+            }, 3000);
+        }
+
+        // --- INICIALIZACIÓN ---
+        window.onload = () => {
+             // Definir un submódulo inicial por defecto
+            if (currentUser) {
+                navigate('dashboard');
+            } else {
+                renderApp();
+            }
+        };
     </script>
-
 </body>
 </html>
